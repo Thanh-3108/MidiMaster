@@ -113,7 +113,22 @@ public:
     juce::ValueTree toValueTree() const;
     bool fromValueTree (const juce::ValueTree& tree, juce::String& error);
 
+    struct ArrangerGuidance
+    {
+        bool active = false;
+        juce::String genre;
+        juce::String rhythm;
+        double lockedDensityRatio = 1.0;
+        double leadBusyRatio = 0.0;
+        double breathingBias = 0.0;
+        double registerPenalty = 0.0;
+        int avoidPitchLow = -1;
+        int avoidPitchHigh = -1;
+        double chordBias = 1.25;
+    };
+
     // Plain fields shared with the editor/probe.
+    ArrangerGuidance arrangerGuidance;
     juce::String presetName { "Image Ensemble 13-Track" };
     juce::String mode { "New Arrangement" };
     int totalBars = 8;

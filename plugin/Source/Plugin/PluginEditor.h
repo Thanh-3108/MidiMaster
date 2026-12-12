@@ -18,6 +18,7 @@
     maps to LOCK (keep as context).
 */
 class MidiMasterAudioProcessorEditor final : public juce::AudioProcessorEditor,
+                                             public juce::FileDragAndDropTarget,
                                              private juce::Timer
 {
 public:
@@ -29,6 +30,10 @@ public:
     void mouseDown (const juce::MouseEvent&) override;
     void mouseDrag (const juce::MouseEvent&) override;
     void mouseUp (const juce::MouseEvent&) override;
+    void mouseWheelMove (const juce::MouseEvent&, const juce::MouseWheelDetails&) override;
+    bool keyPressed (const juce::KeyPress&) override;
+    bool isInterestedInFileDrag (const juce::StringArray& files) override;
+    void filesDropped (const juce::StringArray& files, int x, int y) override;
 
     /** Push ArrangementModel state into the visible controls and repaint. */
     void refreshFromModel();
@@ -79,17 +84,112 @@ private:
         int program = 0;
     };
 
+    class DragMidiButton final : public juce::TextButton
+    {
+    public:
+        explicit DragMidiButton (const juce::String& name) : juce::TextButton (name) {}
+        std::function<void()> onDragOut;
+
+        void mouseDrag (const juce::MouseEvent& e) override
+        {
+            if (! dragStarted && e.getDistanceFromDragStart() >= 6 && onDragOut)
+            {
+                dragStarted = true;
+                onDragOut();
+            }
+            juce::TextButton::mouseDrag (e);
+        }
+
+        void mouseUp (const juce::MouseEvent& e) override
+        {
+            dragStarted = false;
+            juce::TextButton::mouseUp (e);
+        }
+
+    private:
+        bool dragStarted = false;
+    };
+
+    class TransportIconButton final : public juce::Button
+    {
+    public:
+        enum class Icon { PlayPause, Stop };
+        TransportIconButton (const juce::String& name, Icon iconType)
+            : juce::Button (name), icon (iconType) {}
+
+        void setActive (bool activeNow) noexcept
+        {
+            if (active != activeNow)
+            {
+                active = activeNow;
+                repaint();
+            }
+        }
+
+        void paintButton (juce::Graphics& g, bool isMouseOver, bool isButtonDown) override
+        {
+            auto bounds = getLocalBounds().toFloat().reduced (0.5f);
+            const auto accent = icon == Icon::PlayPause ? juce::Colour (0xff34d399) : juce::Colour (0xffa1a1aa);
+            auto fill = active ? accent.withAlpha (0.20f) : juce::Colour (0xff18181d);
+            if (isButtonDown)
+                fill = fill.brighter (0.25f);
+            else if (isMouseOver)
+                fill = fill.brighter (0.12f);
+
+            g.setColour (fill);
+            g.fillRoundedRectangle (bounds, 7.0f);
+            g.setColour (active ? accent.withAlpha (0.65f) : juce::Colour (0xff2c2c34));
+            g.drawRoundedRectangle (bounds, 7.0f, 1.0f);
+
+            const auto cx = bounds.getCentreX();
+            const auto cy = bounds.getCentreY();
+            g.setColour (active ? accent : juce::Colour (0xfff4f4f5));
+
+            if (icon == Icon::PlayPause)
+            {
+                if (active)
+                {
+                    g.fillRoundedRectangle (cx - 4.5f, cy - 5.5f, 3.2f, 11.0f, 1.0f);
+                    g.fillRoundedRectangle (cx + 1.3f, cy - 5.5f, 3.2f, 11.0f, 1.0f);
+                }
+                else
+                {
+                    juce::Path tri;
+                    tri.addTriangle (cx - 4.0f, cy - 6.0f, cx - 4.0f, cy + 6.0f, cx + 6.0f, cy);
+                    g.fillPath (tri);
+                }
+            }
+            else
+            {
+                g.fillRoundedRectangle (cx - 5.0f, cy - 5.0f, 10.0f, 10.0f, 1.8f);
+            }
+        }
+
+    private:
+        Icon icon;
+        bool active = false;
+    };
+
+    std::unique_ptr<juce::LookAndFeel> t3LookAndFeel;
     MidiMasterAudioProcessor& audioProcessor;
 
     juce::TextButton importButton { "Open .mid" }, soundFontButton { "SoundFont" },
-                     exportMidiButton { "Export .mid" }, generateButton { "Generate" },
-                     acceptButton { "Accept" }, playButton { "Play" }, stopButton { "Stop" },
-                     addInstrumentButton { "+ Add" };
+                     exportInfillButton { "Exp Infill" }, exportFullButton { "Exp Full" },
+                     generateButton { "Generate" },
+                     addInstrumentButton { "+ Add" }, suggestButton { "Suggest" },
+                     zoomOutButton { "-" }, zoomFitButton { "Fit" }, zoomInButton { "+" };
+    TransportIconButton playButton { "Play", TransportIconButton::Icon::PlayPause },
+                        stopButton { "Stop", TransportIconButton::Icon::Stop };
+    DragMidiButton dragInfillButton { "Drag Infill" }, dragFullButton { "Drag Full" };
     juce::ComboBox variantCountBox;
     juce::ComboBox addInstrumentBox;
     juce::ComboBox deviceBox;
-    juce::Label progressionLabel;
+    juce::Label progressionLabel, arrangerLabel, creativityLabel, densityLabel, expressionLabel;
     juce::TextEditor progressionEditor;
+    juce::Slider creativitySlider, densitySlider, expressionSlider;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> creativityAttachment,
+                                                                          densityAttachment,
+                                                                          expressionAttachment;
     juce::String sidecarRequestedDevice { "auto" };
     juce::String sidecarCheckpointPath;
     juce::String sidecarProfile { "tiny" };
@@ -122,6 +222,14 @@ private:
     double auditionPausedMs = 0.0;
     bool auditioning = false;
     bool scrubDragging = false;
+    bool gridScrubDragging = false;
+    bool internalDragActive = false;
+    bool generating = false;
+    double generateStartMs = 0.0;
+    double generateEstimatedMs = 0.0;
+    double lastSecPerUnit = 0.0;
+    double gridZoom = 1.0;
+    double gridScrollX = 0.0;
 
     void syncLayerRows();
     void layoutLayerRows();
@@ -129,7 +237,15 @@ private:
     void previewVariant (int index);
 
     void importMidi();
-    void exportMidi();
+    void loadMidiFile (const juce::File& file);
+    void exportMidi (bool infillOnly);
+    void dragMidiOut (bool infillOnly);
+    bool buildExportModel (bool infillOnly, midimaster::ArrangementModel& outModel, juce::String& error) const;
+    double estimateGenerationSeconds() const noexcept;
+    void refreshEstimateHint();
+    void openSuggestMenu();
+    void applyArrangerSuggestion (const juce::String& genreId, const juce::String& rhythmId,
+                                  const juce::String& displayLabel);
     void generateMidi();
     void addSelectedInstrument();
     void chooseSoundFont();
@@ -146,6 +262,13 @@ private:
     void startAudition();
     void stopAudition();
     void seekAudition (double fraction);
+    void seekAuditionToMs (double targetMs);
+    void seekAuditionAtGridX (int mouseX);
+    float getGridBarWidth (int viewportWidth) const noexcept;
+    void setGridZoom (double newZoom, double anchorScreenX = -1.0);
+    double currentPlayheadMs() const noexcept;
+    double totalArrangementMs() const noexcept;
+    void paintPlayhead (juce::Graphics&, int x0, int x1, int topY, int bottomY, float barWidth) const;
     void dispatchAuditionEvent (const AuditionEvent& event);
     void timerCallback() override;
 

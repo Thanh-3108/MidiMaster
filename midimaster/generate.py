@@ -448,6 +448,7 @@ def autoregressive_generate(
     local_chord_ticks_per_token: float = 1.0,
     density_bias: float = 0.0,
     expression_depth: float = 1.0,
+    arranger_guidance: Optional[Dict[str, Any]] = None,
     progress_callback: Optional[Callable[[Dict[str, object]], None]] = None,
     cancel_event: Optional[threading.Event] = None,
 ) -> List[int]:
@@ -672,6 +673,87 @@ def autoregressive_generate(
                 step_logits = next_logits.float().clone()
             step_logits[tok.track_end_id] -= float(density_bias)
 
+        if arranger_guidance and valid_ids is not None:
+            rhythm_mode = str(arranger_guidance.get("rhythm", "")).lower()
+            breathing_bias = float(arranger_guidance.get("breathing_bias", 0.0))
+            reg_penalty = float(arranger_guidance.get("register_penalty", 0.0))
+            avoid_low = int(arranger_guidance.get("avoid_pitch_low", -1))
+            avoid_high = int(arranger_guidance.get("avoid_pitch_high", -1))
+
+            if (
+                rhythm_mode
+                and last_tok.startswith(("BAR_", "ROLE_", "INST_", "DUR_", "BEND_", "PEDAL_"))
+            ):
+                if step_logits is next_logits:
+                    step_logits = next_logits.float().clone()
+                if rhythm_mode in ("syncopated", "bolero"):
+                    for tid in valid_ids:
+                        tname = tok.vocab[tid]
+                        if tname.startswith("POS_") and (int(tname.split("_")[1]) % 4) != 0:
+                            step_logits[tid] += 0.35
+                elif rhythm_mode == "steady":
+                    for tid in valid_ids:
+                        tname = tok.vocab[tid]
+                        if tname.startswith("POS_") and (int(tname.split("_")[1]) % 4) == 0:
+                            step_logits[tid] += 0.35
+                if tok.track_end_id in valid_ids:
+                    if rhythm_mode == "breathing":
+                        step_logits[tok.track_end_id] += 0.25
+                    elif rhythm_mode == "dense":
+                        step_logits[tok.track_end_id] -= 0.25
+
+            if (
+                breathing_bias > 0.0
+                and local_chord_slots
+                and last_tok.startswith(("DUR_", "BEND_", "PEDAL_"))
+                and tok.track_end_id in valid_ids
+                and cur_inst != 128
+            ):
+                abs_tick = (
+                    max(0, int(local_chord_start_tick))
+                    + max(0, int(bars_seen - 1)) * max(1, int(local_chord_bar_ticks or bar_ticks))
+                    + max(0, int(round(cur_pos * float(local_chord_ticks_per_token))))
+                )
+                win_end = abs_tick + max(1, int(local_chord_window_ticks or 240))
+                target_set = local_chord_target_slots or set()
+                lead_busy_here = False
+                for slot in local_chord_slots:
+                    if (
+                        int(getattr(slot, "slot_idx", -1)) in target_set
+                        or str(getattr(slot, "state", "LOCK")).upper() == "MUTE"
+                        or bool(getattr(slot, "is_drum", False))
+                    ):
+                        continue
+                    if int(getattr(slot, "role_id", -1)) not in (ROLE_TO_ID["MELODY_LEAD"], ROLE_TO_ID["COUNTER_ARP"]):
+                        continue
+                    for note in getattr(slot, "notes", []):
+                        ns = int(note.get("start_ticks", 0))
+                        ne = ns + max(1, int(note.get("dur_ticks", 1)))
+                        if ns < win_end and ne > abs_tick:
+                            lead_busy_here = True
+                            break
+                    if lead_busy_here:
+                        break
+                if lead_busy_here:
+                    if step_logits is next_logits:
+                        step_logits = next_logits.float().clone()
+                    step_logits[tok.track_end_id] += breathing_bias
+
+            if (
+                reg_penalty > 0.0
+                and 0 <= avoid_low <= avoid_high
+                and last_tok.startswith("POS_")
+                and cur_inst != 128
+            ):
+                if step_logits is next_logits:
+                    step_logits = next_logits.float().clone()
+                for tid in valid_ids:
+                    tname = tok.vocab[tid]
+                    if tname.startswith("PITCH_"):
+                        p = int(tname.split("_")[1])
+                        if avoid_low <= p <= avoid_high:
+                            step_logits[tid] -= reg_penalty
+
         next_id = _sample_next_token(
             step_logits,
             recent_tokens=seq,
@@ -874,6 +956,7 @@ def generate_arrangement_slots(
     max_new_tokens: int = 1400,
     seed: Optional[int] = None,
     ticks_per_beat: int = 480,
+    arranger_guidance: Optional[Dict[str, Any]] = None,
     progress_callback: Optional[Callable[[Dict[str, object]], None]] = None,
     cancel_event: Optional[threading.Event] = None,
 ) -> GenerationResult:
@@ -1035,6 +1118,7 @@ def generate_arrangement_slots(
         chord_bias=chord_bias,
         density_bias=density_bias,
         expression_depth=expression_depth,
+        arranger_guidance=arranger_guidance,
         progress_callback=progress_callback,
         cancel_event=cancel_event,
     )
@@ -1151,6 +1235,7 @@ def infill_bar_span_on_midi(
     max_new_tokens: Optional[int] = None,
     seed: Optional[int] = None,
     ticks_per_beat: int = 480,
+    arranger_guidance: Optional[Dict[str, Any]] = None,
     progress_callback: Optional[Callable[[Dict[str, object]], None]] = None,
     cancel_event: Optional[threading.Event] = None,
 ) -> GenerationResult:
@@ -1296,6 +1381,7 @@ def infill_bar_span_on_midi(
         local_chord_ticks_per_token=float(eff_tpb) / float(max(1, tok.tpb)),
         density_bias=density_bias,
         expression_depth=expression_depth,
+        arranger_guidance=arranger_guidance,
         progress_callback=progress_callback,
         cancel_event=cancel_event,
     )
@@ -1700,6 +1786,8 @@ def generate_ranked_infill_variants(
     density: str = "MED",
     density_bias: float = 0.0,
     expression_depth: float = 1.0,
+    temperature: Optional[float] = None,
+    arranger_guidance: Optional[Dict[str, Any]] = None,
 ) -> List[InfillVariant]:
     """Generate K infill variants with diverse temperatures and return them sorted best-first.
 
@@ -1711,7 +1799,14 @@ def generate_ranked_infill_variants(
     if source is None:
         raise ValueError("input_midi_path or input_source is required")
     n = max(1, min(6, int(n_variants)))
-    temps = [0.92, 1.02, 1.10, 0.86, 0.96, 1.06]
+    if temperature is not None:
+        base_temp = max(0.45, min(1.50, float(temperature)))
+        temps = [
+            max(0.45, min(1.50, base_temp + offset))
+            for offset in (-0.08, 0.0, 0.08, -0.14, 0.04, 0.14)
+        ]
+    else:
+        temps = [0.92, 1.02, 1.10, 0.86, 0.96, 1.06]
     ranked: List[InfillVariant] = []
 
     if not isinstance(source, (str, Path)):
@@ -1733,7 +1828,7 @@ def generate_ranked_infill_variants(
         target_set = set(targets)
 
         for i in range(n):
-            temperature = temps[i % len(temps)]
+            variant_temp = temps[i % len(temps)]
             seed = int(base_seed) + i * 37
             torch.manual_seed(seed)
             working_slots: List[TrackSlotSpec] = copy.deepcopy(base_slots)
@@ -1758,7 +1853,8 @@ def generate_ranked_infill_variants(
                     density=density,
                     density_bias=density_bias,
                     expression_depth=expression_depth,
-                    temperature=temperature,
+                    temperature=variant_temp,
+                    arranger_guidance=arranger_guidance,
                     top_p=0.95,
                     top_k=64,
                     ticks_per_beat=int(ticks_per_beat),
@@ -1893,7 +1989,8 @@ def generate_ranked_infill_variants(
                     density=density,
                     density_bias=density_bias,
                     expression_depth=expression_depth,
-                    temperature=temperature,
+                    temperature=variant_temp,
+                    arranger_guidance=arranger_guidance,
                     top_p=0.95,
                     top_k=64,
                     ticks_per_beat=int(ticks_per_beat),

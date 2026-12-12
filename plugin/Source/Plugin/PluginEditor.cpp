@@ -7,28 +7,121 @@
 
 namespace
 {
-const auto background = juce::Colour (0xff0b1120);
-const auto panel = juce::Colour (0xff111c2e);
-const auto panelEdge = juce::Colour (0xff26364d);
-const auto teal = juce::Colour (0xff2dd4bf);
+const auto background = juce::Colour (0xff0c0c0e);
+const auto panel = juce::Colour (0xff121216);
+const auto panelEdge = juce::Colour (0xff24242b);
+const auto teal = juce::Colour (0xff34d399);
 const auto amber = juce::Colour (0xfff59e0b);
-const auto purple = juce::Colour (0xffa78bfa);
-const auto mutedText = juce::Colour (0xff64748b);
+const auto purple = juce::Colour (0xff818cf8);
+const auto mutedText = juce::Colour (0xff71717a);
+
+class T3LookAndFeel final : public juce::LookAndFeel_V4
+{
+public:
+    void drawButtonBackground (juce::Graphics& g, juce::Button& button,
+                               const juce::Colour& backgroundColour,
+                               bool shouldDrawButtonAsHighlighted,
+                               bool shouldDrawButtonAsDown) override
+    {
+        auto bounds = button.getLocalBounds().toFloat().reduced (0.5f);
+        auto base = backgroundColour;
+        if (! button.isEnabled())
+            base = base.withMultipliedAlpha (0.45f);
+        else if (shouldDrawButtonAsDown)
+            base = base.brighter (0.22f);
+        else if (shouldDrawButtonAsHighlighted)
+            base = base.brighter (0.12f);
+
+        g.setColour (base);
+        g.fillRoundedRectangle (bounds, 7.0f);
+        g.setColour (button.isEnabled() ? panelEdge.brighter (shouldDrawButtonAsHighlighted ? 0.25f : 0.05f)
+                                        : panelEdge.withAlpha (0.4f));
+        g.drawRoundedRectangle (bounds, 7.0f, 1.0f);
+    }
+
+    void drawComboBox (juce::Graphics& g, int width, int height, bool,
+                       int, int, int, int, juce::ComboBox& box) override
+    {
+        auto bounds = juce::Rectangle<float> (0.5f, 0.5f,
+                                              static_cast<float> (width) - 1.0f,
+                                              static_cast<float> (height) - 1.0f);
+        g.setColour (box.findColour (juce::ComboBox::backgroundColourId));
+        g.fillRoundedRectangle (bounds, 7.0f);
+        g.setColour (box.findColour (juce::ComboBox::outlineColourId));
+        g.drawRoundedRectangle (bounds, 7.0f, 1.0f);
+
+        const float ax = static_cast<float> (width) - 16.0f;
+        const float ay = static_cast<float> (height) * 0.5f - 2.0f;
+        juce::Path arrow;
+        arrow.startNewSubPath (ax, ay);
+        arrow.lineTo (ax + 4.5f, ay + 4.5f);
+        arrow.lineTo (ax + 9.0f, ay);
+        g.setColour (box.findColour (juce::ComboBox::arrowColourId));
+        g.strokePath (arrow, juce::PathStrokeType (1.5f, juce::PathStrokeType::curved,
+                                                    juce::PathStrokeType::rounded));
+    }
+
+    void drawLinearSlider (juce::Graphics& g, int x, int y, int width, int height,
+                           float sliderPos, float, float,
+                           juce::Slider::SliderStyle, juce::Slider& slider) override
+    {
+        const float trackY = static_cast<float> (y) + static_cast<float> (height) * 0.5f;
+        const float trackLeft = static_cast<float> (x) + 4.0f;
+        const float trackRight = static_cast<float> (x + width) - 4.0f;
+        const float trackW = juce::jmax (1.0f, trackRight - trackLeft);
+
+        g.setColour (juce::Colour (0xff27272e));
+        g.fillRoundedRectangle (trackLeft, trackY - 1.5f, trackW, 3.0f, 1.5f);
+
+        const float fillW = juce::jlimit (0.0f, trackW, sliderPos - trackLeft);
+        const auto accent = slider.findColour (juce::Slider::thumbColourId);
+        g.setColour (accent.withAlpha (0.85f));
+        g.fillRoundedRectangle (trackLeft, trackY - 1.5f, fillW, 3.0f, 1.5f);
+
+        const float thumbX = juce::jlimit (trackLeft, trackRight, sliderPos);
+        g.setColour (juce::Colour (0xfff4f4f5));
+        g.fillEllipse (thumbX - 5.0f, trackY - 5.0f, 10.0f, 10.0f);
+        g.setColour (accent);
+        g.drawEllipse (thumbX - 5.0f, trackY - 5.0f, 10.0f, 10.0f, 1.5f);
+    }
+
+    void drawTickBox (juce::Graphics& g, juce::Component& component,
+                      float x, float y, float w, float h,
+                      bool ticked, bool isEnabled, bool, bool) override
+    {
+        auto box = juce::Rectangle<float> (x, y, w, h).reduced (1.5f);
+        g.setColour (ticked ? amber.withAlpha (0.22f) : juce::Colour (0xff18181d));
+        g.fillRoundedRectangle (box, 4.0f);
+        g.setColour (ticked ? amber : (isEnabled ? juce::Colour (0xff3f3f46) : juce::Colour (0xff27272a)));
+        g.drawRoundedRectangle (box, 4.0f, 1.1f);
+        if (ticked)
+        {
+            juce::Path tick;
+            tick.startNewSubPath (box.getX() + box.getWidth() * 0.24f, box.getCentreY());
+            tick.lineTo (box.getX() + box.getWidth() * 0.44f, box.getBottom() - box.getHeight() * 0.26f);
+            tick.lineTo (box.getRight() - box.getWidth() * 0.22f, box.getY() + box.getHeight() * 0.26f);
+            g.setColour (amber);
+            g.strokePath (tick, juce::PathStrokeType (1.8f, juce::PathStrokeType::curved,
+                                                       juce::PathStrokeType::rounded));
+        }
+        juce::ignoreUnused (component);
+    }
+};
 
 void styleButton (juce::TextButton& button, juce::Colour colour)
 {
-    button.setColour (juce::TextButton::buttonColourId, colour.withAlpha (0.18f));
-    button.setColour (juce::TextButton::buttonOnColourId, colour.withAlpha (0.32f));
-    button.setColour (juce::TextButton::textColourOffId, juce::Colour (0xffe2e8f0));
+    button.setColour (juce::TextButton::buttonColourId, colour.withAlpha (0.14f));
+    button.setColour (juce::TextButton::buttonOnColourId, colour.withAlpha (0.28f));
+    button.setColour (juce::TextButton::textColourOffId, juce::Colour (0xfff4f4f5));
     button.setColour (juce::TextButton::textColourOnId, juce::Colours::white);
 }
 
 void styleCombo (juce::ComboBox& box)
 {
-    box.setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff0b1423));
+    box.setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff16161b));
     box.setColour (juce::ComboBox::outlineColourId, panelEdge);
-    box.setColour (juce::ComboBox::textColourId, juce::Colour (0xffe2e8f0));
-    box.setColour (juce::ComboBox::arrowColourId, teal);
+    box.setColour (juce::ComboBox::textColourId, juce::Colour (0xfff4f4f5));
+    box.setColour (juce::ComboBox::arrowColourId, juce::Colour (0xffa1a1aa));
 }
 
 juce::var postJson (const juce::String& baseUrl, const juce::String& path,
@@ -67,14 +160,18 @@ void drawDashedVertical (juce::Graphics& g, float x, float top, float bottom,
 
 juce::String chordDisplayText (const juce::String& raw, const juce::String& normalized)
 {
-    if (raw.isNotEmpty())
-        return raw;
-    if (normalized == "CHORD_NONE")
-        return {};
-    if (normalized.startsWith ("CHORD_"))
-        return normalized.fromFirstOccurrenceOf ("CHORD_", false, false)
+    auto clean = [] (const juce::String& value) -> juce::String
+    {
+        if (value.isEmpty() || value == "CHORD_NONE" || value == "NONE")
+            return {};
+        if (value.startsWith ("CHORD_"))
+            return value.fromFirstOccurrenceOf ("CHORD_", false, false)
                         .replaceCharacter ('_', ' ');
-    return normalized;
+        return value;
+    };
+    if (const auto r = clean (raw); r.isNotEmpty())
+        return r;
+    return clean (normalized);
 }
 } // namespace
 
@@ -82,8 +179,11 @@ MidiMasterAudioProcessorEditor::MidiMasterAudioProcessorEditor (MidiMasterAudioP
                                                                bool enableSidecarHealthPoll)
     : AudioProcessorEditor (&p), audioProcessor (p)
 {
+    t3LookAndFeel = std::make_unique<T3LookAndFeel>();
+    setLookAndFeel (t3LookAndFeel.get());
     setSize (1120, 720);
     setResizable (false, false);
+    setWantsKeyboardFocus (true);
 
     titleLabel.setText ("MidiMaster Standalone", juce::dontSendNotification);
     titleLabel.setFont (juce::FontOptions (16.0f, juce::Font::bold));
@@ -92,36 +192,36 @@ MidiMasterAudioProcessorEditor::MidiMasterAudioProcessorEditor (MidiMasterAudioP
 
     styleButton (importButton, teal);
     styleButton (soundFontButton, amber);
-    styleButton (exportMidiButton, purple);
+    styleButton (exportInfillButton, teal);
+    styleButton (exportFullButton, purple);
+    styleButton (dragInfillButton, amber);
+    styleButton (dragFullButton, purple);
     styleButton (generateButton, amber);
-    styleButton (acceptButton, teal);
-    styleButton (playButton, teal);
-    styleButton (stopButton, purple);
     styleButton (addInstrumentButton, amber);
 
+    importButton.setTooltip ("Open .mid file (Ctrl+O)");
+    exportInfillButton.setTooltip ("Export only the generated infill tracks & selected bars as .mid (Ctrl+Shift+E)");
+    exportFullButton.setTooltip ("Export the full arrangement with the selected version as .mid (Ctrl+E)");
+    generateButton.setTooltip ("Generate ranked infill versions (Ctrl+G)");
     importButton.onClick = [this] { importMidi(); };
     soundFontButton.onClick = [this] { chooseSoundFont(); };
-    exportMidiButton.onClick = [this] { exportMidi(); };
+    exportInfillButton.onClick = [this] { exportMidi (true); };
+    exportFullButton.onClick = [this] { exportMidi (false); };
+    dragInfillButton.setTooltip ("Drag & drop the generated infill clip directly into your DAW or folder");
+    dragFullButton.setTooltip ("Drag & drop the full arrangement directly into your DAW or folder");
+    dragInfillButton.onDragOut = [this] { dragMidiOut (true); };
+    dragFullButton.onDragOut = [this] { dragMidiOut (false); };
+    dragInfillButton.onClick = [this]
+    {
+        updateStatus ("Drag this button straight into your DAW or folder (or click Exp Infill).", teal);
+    };
+    dragFullButton.onClick = [this]
+    {
+        updateStatus ("Drag this button straight into your DAW or folder (or click Exp Full).", purple);
+    };
     generateButton.onClick = [this] { generateMidi(); };
-    acceptButton.onClick =
-        [this]
-        {
-            if (selectedVariant < 0 || selectedVariant >= static_cast<int> (variants.size()))
-            {
-                updateStatus ("Generate variants first, then Accept one of them.", amber);
-                return;
-            }
-            ++generationRevision;
-            acceptedVariant = selectedVariant;
-            exportSlots = model().getSlots();
-            previewActive = false;
-            rebuildVariantButtons();
-            updateStatus ("Accepted variant " + juce::String (acceptedVariant + 1)
-                              + " | ready to Export .mid",
-                          teal);
-        };
-    playButton.setTooltip ("Play / pause preview");
-    stopButton.setTooltip ("Stop and return to the start");
+    playButton.setTooltip ("Play / pause preview (Space)");
+    stopButton.setTooltip ("Stop and return to start (Esc / Home)");
     playButton.onClick = [this]
     {
         if (auditioning)
@@ -147,12 +247,69 @@ MidiMasterAudioProcessorEditor::MidiMasterAudioProcessorEditor (MidiMasterAudioP
         variantCountBox.addItem (juce::String (count) + " versions", count);
     variantCountBox.setSelectedId (3, juce::dontSendNotification);
     variantCountBox.setTooltip ("Choose how many ranked versions to generate (1-6)");
+    variantCountBox.onChange = [this] { refreshEstimateHint(); };
     styleCombo (variantCountBox);
     addAndMakeVisible (variantCountBox);
 
-    for (auto* button : { &importButton, &soundFontButton, &exportMidiButton, &generateButton,
-                          &acceptButton, &playButton, &stopButton, &addInstrumentButton })
+    for (juce::TextButton* button : { &importButton, &soundFontButton, &exportInfillButton, &exportFullButton,
+                                      static_cast<juce::TextButton*> (&dragInfillButton),
+                                      static_cast<juce::TextButton*> (&dragFullButton),
+                                      &generateButton, &addInstrumentButton,
+                                      &suggestButton, &zoomOutButton, &zoomFitButton, &zoomInButton })
         addAndMakeVisible (*button);
+    addAndMakeVisible (playButton);
+    addAndMakeVisible (stopButton);
+
+    arrangerLabel.setText ("ARRANGER", juce::dontSendNotification);
+    arrangerLabel.setColour (juce::Label::textColourId, juce::Colour (0xffcbd5e1));
+    arrangerLabel.setFont (juce::FontOptions (9.5f, juce::Font::bold));
+    addAndMakeVisible (arrangerLabel);
+    styleButton (suggestButton, amber);
+    suggestButton.setTooltip ("Choose Genre + Rhythm to analyze song, span, and locked/target tracks and suggest Creativity, Density, Expression & counterpoint guidance");
+    suggestButton.onClick = [this] { openSuggestMenu(); };
+
+    for (auto* button : { &zoomOutButton, &zoomFitButton, &zoomInButton })
+        styleButton (*button, teal);
+    zoomOutButton.setTooltip ("Zoom out piano roll grid");
+    zoomFitButton.setTooltip ("Reset grid zoom to fit entire song");
+    zoomInButton.setTooltip ("Zoom in piano roll grid (or Ctrl+Wheel)");
+    zoomOutButton.onClick = [this] { setGridZoom (gridZoom / 1.45); };
+    zoomFitButton.onClick = [this] { setGridZoom (1.0); };
+    zoomInButton.onClick = [this] { setGridZoom (gridZoom * 1.45); };
+
+    auto configureParamSlider = [this] (juce::Label& label, juce::Slider& slider,
+                                          const juce::String& title, const juce::String& tooltip,
+                                          juce::Colour accent)
+    {
+        label.setText (title, juce::dontSendNotification);
+        label.setColour (juce::Label::textColourId, juce::Colour (0xffcbd5e1));
+        label.setFont (juce::FontOptions (9.5f, juce::Font::bold));
+        addAndMakeVisible (label);
+
+        slider.setSliderStyle (juce::Slider::LinearHorizontal);
+        slider.setTextBoxStyle (juce::Slider::TextBoxRight, false, 34, 18);
+        slider.setColour (juce::Slider::thumbColourId, accent);
+        slider.setColour (juce::Slider::trackColourId, accent.withAlpha (0.65f));
+        slider.setColour (juce::Slider::backgroundColourId, juce::Colour (0xff16161b));
+        slider.setColour (juce::Slider::textBoxTextColourId, juce::Colour (0xffe2e8f0));
+        slider.setColour (juce::Slider::textBoxOutlineColourId, juce::Colours::transparentBlack);
+        slider.setTooltip (tooltip);
+        addAndMakeVisible (slider);
+    };
+    configureParamSlider (creativityLabel, creativitySlider, "CREATIVITY",
+                          "Sampling temperature / melodic freedom (0 = conservative, 1 = adventurous)", amber);
+    configureParamSlider (densityLabel, densitySlider, "DENSITY",
+                          "Target note density bias (0 = sparser, 1 = busier)", teal);
+    configureParamSlider (expressionLabel, expressionSlider, "EXPRESSION",
+                          "Velocity & expression depth (0 = flat, 1 = expressive)", purple);
+
+    auto& apvts = audioProcessor.getAPVTS();
+    creativityAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (
+        apvts, "creativity", creativitySlider);
+    densityAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (
+        apvts, "noteDensity", densitySlider);
+    expressionAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (
+        apvts, "expressionDepth", expressionSlider);
 
     for (auto& button : variantButtons)
     {
@@ -181,7 +338,7 @@ MidiMasterAudioProcessorEditor::MidiMasterAudioProcessorEditor (MidiMasterAudioP
     addAndMakeVisible (progressionLabel);
     progressionEditor.setTextToShowWhenEmpty ("Optional: C#m F#m | blank = infer from locked tracks",
                                                juce::Colour (0xff64748b));
-    progressionEditor.setColour (juce::TextEditor::backgroundColourId, juce::Colour (0xff0b1423));
+    progressionEditor.setColour (juce::TextEditor::backgroundColourId, juce::Colour (0xff16161b));
     progressionEditor.setColour (juce::TextEditor::textColourId, juce::Colour (0xffe2e8f0));
     progressionEditor.setColour (juce::TextEditor::outlineColourId, panelEdge);
     progressionEditor.setColour (juce::TextEditor::focusedOutlineColourId, teal);
@@ -258,6 +415,7 @@ MidiMasterAudioProcessorEditor::MidiMasterAudioProcessorEditor (MidiMasterAudioP
 MidiMasterAudioProcessorEditor::~MidiMasterAudioProcessorEditor()
 {
     stopAudition();
+    setLookAndFeel (nullptr);
     if (previewActive)
         model().getSlots() = exportSlots;
 }
@@ -266,26 +424,80 @@ void MidiMasterAudioProcessorEditor::refreshFromModel()
 {
     applySoundFontStatus();
 
-    if (variants.empty())
+    if (generating)
     {
-        const int ticked = static_cast<int> (std::count_if (model().getSlots().begin(),
-                                                           model().getSlots().end(),
-                                                           [] (const auto& slot) { return isTicked (slot); }));
-        variantHintLabel.setText (ticked > 0
-                                      ? juce::String (ticked) + " instrument(s) ticked | Generate to get 3 ranked options"
-                                      : "1) Drag bars  2) Tick instruments  3) Generate  4) Play  5) Accept  6) Export",
+        const double elapsedSec = juce::jmax (0.0, (juce::Time::getMillisecondCounterHiRes() - generateStartMs) / 1000.0);
+        const double estSec = juce::jmax (1.0, generateEstimatedMs / 1000.0);
+        const double remSec = juce::jmax (0.0, estSec - elapsedSec);
+        variantHintLabel.setText ("Generating... " + juce::String (juce::roundToInt (elapsedSec)) + "s elapsed"
+                                      + (remSec > 0.5 ? "  |  ~" + juce::String (juce::roundToInt (remSec)) + "s left"
+                                                      : "  |  finishing up..."),
                                   juce::dontSendNotification);
     }
     else
     {
-        variantHintLabel.setText ("Audition each variant, then Accept the one you want | Export writes that version",
-                                  juce::dontSendNotification);
+        refreshEstimateHint();
     }
 
     syncLayerRows();
     layoutLayerRows();
     rebuildVariantButtons();
     repaint();
+}
+
+double MidiMasterAudioProcessorEditor::estimateGenerationSeconds() const noexcept
+{
+    int ticked = 0;
+    for (const auto& slot : model().getSlots())
+        if (isTicked (slot))
+            ++ticked;
+    const int nTargets = juce::jmax (1, ticked);
+    const int nBars = juce::jmax (1, model().getMaskEnd() - model().getMaskStart() + 1);
+    const int nVariants = juce::jlimit (1, 6, variantCountBox.getSelectedId() > 0 ? variantCountBox.getSelectedId() : 3);
+    const double units = static_cast<double> (nTargets * nBars * nVariants);
+
+    double secPerUnit = lastSecPerUnit;
+    if (secPerUnit <= 0.0)
+    {
+        const auto dev = deviceBox.getText().toLowerCase();
+        if (dev.contains ("cuda"))
+            secPerUnit = 0.25;
+        else if (dev.contains ("directml"))
+            secPerUnit = 1.65;
+        else
+            secPerUnit = 0.85;
+    }
+    return 1.2 + units * secPerUnit;
+}
+
+void MidiMasterAudioProcessorEditor::refreshEstimateHint()
+{
+    if (generating)
+        return;
+
+    const int ticked = static_cast<int> (std::count_if (model().getSlots().begin(),
+                                                       model().getSlots().end(),
+                                                       [] (const auto& slot) { return isTicked (slot); }));
+    const int nBars = juce::jmax (1, model().getMaskEnd() - model().getMaskStart() + 1);
+    const int nVariants = juce::jlimit (1, 6, variantCountBox.getSelectedId() > 0 ? variantCountBox.getSelectedId() : 3);
+    const int estSec = juce::jmax (1, juce::roundToInt (estimateGenerationSeconds()));
+
+    if (variants.empty())
+    {
+        variantHintLabel.setText (ticked > 0
+                                      ? "Est. ~" + juce::String (estSec) + "s (" + juce::String (ticked)
+                                            + " track x " + juce::String (nBars) + " bar x "
+                                            + juce::String (nVariants) + " ver)  |  Click Generate"
+                                      : "1) Drag bars  2) Tick instruments  3) Generate (~" + juce::String (estSec)
+                                            + "s)  4) Click version  5) Drag or Export .mid",
+                                  juce::dontSendNotification);
+    }
+    else
+    {
+        variantHintLabel.setText ("Click a version to audition, then Drag or Export (Infill / Full)  |  Next gen ~"
+                                      + juce::String (estSec) + "s",
+                                  juce::dontSendNotification);
+    }
 }
 
 void MidiMasterAudioProcessorEditor::syncLayerRows()
@@ -369,9 +581,6 @@ void MidiMasterAudioProcessorEditor::rebuildVariantButtons()
             button.setVisible (false);
         }
     }
-    acceptButton.setEnabled (selectedVariant >= 0 && selectedVariant < static_cast<int> (variants.size()));
-    acceptButton.setButtonText (acceptedVariant >= 0 ? "Accepted" : "Accept");
-    styleButton (acceptButton, acceptedVariant >= 0 ? teal : amber);
     generateButton.setButtonText (variants.empty() ? "Generate" : "Generate again");
 }
 
@@ -532,6 +741,75 @@ void MidiMasterAudioProcessorEditor::changeInferenceDevice()
     }).detach();
 }
 
+void MidiMasterAudioProcessorEditor::loadMidiFile (const juce::File& file)
+{
+    if (! file.existsAsFile())
+        return;
+
+    sourceMidi = file;
+    juce::String error;
+    if (model().importMidiFile (sourceMidi, error))
+    {
+        ++generationRevision;
+        variants.clear();
+        selectedVariant = -1;
+        acceptedVariant = -1;
+        exportSlots.clear();
+        previewActive = false;
+        model().arrangerGuidance = {};
+        gridZoom = 1.0;
+        gridScrollX = 0.0;
+        const int maxMask = juce::jmax (0, juce::jmin (7, model().totalBars - 1));
+        model().setMaskSpan (0, maxMask);
+        model().activeSlot = 0;
+        updateStatus ("Opened " + sourceMidi.getFileName()
+                          + " | drag bars 1-" + juce::String (maxMask + 1)
+                          + " on the ruler, then tick instruments",
+                      teal);
+    }
+    else
+    {
+        updateStatus (error, amber);
+    }
+    refreshFromModel();
+}
+
+bool MidiMasterAudioProcessorEditor::isInterestedInFileDrag (const juce::StringArray& files)
+{
+    if (internalDragActive)
+        return false;
+    const auto dragTempDir = juce::File::getSpecialLocation (juce::File::tempDirectory)
+                                 .getChildFile ("MidiMasterDrag")
+                                 .getFullPathName();
+    for (const auto& path : files)
+    {
+        if (path.startsWithIgnoreCase (dragTempDir))
+            continue;
+        if (path.endsWithIgnoreCase (".mid") || path.endsWithIgnoreCase (".midi"))
+            return true;
+    }
+    return false;
+}
+
+void MidiMasterAudioProcessorEditor::filesDropped (const juce::StringArray& files, int, int)
+{
+    if (internalDragActive)
+        return;
+    const auto dragTempDir = juce::File::getSpecialLocation (juce::File::tempDirectory)
+                                 .getChildFile ("MidiMasterDrag")
+                                 .getFullPathName();
+    for (const auto& path : files)
+    {
+        if (path.startsWithIgnoreCase (dragTempDir))
+            continue;
+        if (path.endsWithIgnoreCase (".mid") || path.endsWithIgnoreCase (".midi"))
+        {
+            loadMidiFile (juce::File (path));
+            break;
+        }
+    }
+}
+
 void MidiMasterAudioProcessorEditor::importMidi()
 {
     fileChooser = std::make_unique<juce::FileChooser> ("Open a MIDI arrangement", juce::File {}, "*.mid;*.midi");
@@ -541,44 +819,104 @@ void MidiMasterAudioProcessorEditor::importMidi()
     {
         if (safeThis == nullptr)
             return;
-        safeThis->sourceMidi = chooser.getResult();
-        if (safeThis->sourceMidi.existsAsFile())
-        {
-            juce::String error;
-            if (safeThis->model().importMidiFile (safeThis->sourceMidi, error))
-            {
-                ++safeThis->generationRevision;
-                safeThis->variants.clear();
-                safeThis->selectedVariant = -1;
-                safeThis->acceptedVariant = -1;
-                safeThis->exportSlots.clear();
-                safeThis->previewActive = false;
-                const int maxMask = juce::jmax (0, juce::jmin (7, safeThis->model().totalBars - 1));
-                safeThis->model().setMaskSpan (0, maxMask);
-                safeThis->model().activeSlot = 0;
-                safeThis->updateStatus ("Opened " + safeThis->sourceMidi.getFileName()
-                                            + " | drag bars " + juce::String (1) + "-"
-                                            + juce::String (maxMask + 1)
-                                            + " on the ruler, then tick instruments",
-                                        teal);
-            }
-            else
-                safeThis->updateStatus (error, amber);
-            safeThis->refreshFromModel();
-        }
+        if (chooser.getResult().existsAsFile())
+            safeThis->loadMidiFile (chooser.getResult());
         safeThis->fileChooser.reset();
     });
 }
 
-void MidiMasterAudioProcessorEditor::exportMidi()
+bool MidiMasterAudioProcessorEditor::buildExportModel (bool infillOnly, midimaster::ArrangementModel& outModel,
+                                                       juce::String& error) const
 {
-    fileChooser = std::make_unique<juce::FileChooser> ("Export MIDI arrangement",
-                                                      juce::File::getSpecialLocation (juce::File::userDesktopDirectory)
-                                                          .getChildFile ("MidiMaster_Arrangement.mid"),
-                                                      "*.mid");
+    outModel = model();
+    if (! infillOnly)
+        return true;
+
+    const int barTicks = juce::jmax (1, outModel.getBarTicks());
+    const int maskStartBar = juce::jlimit (0, juce::jmax (0, outModel.totalBars - 1), outModel.getMaskStart());
+    const int maskEndBar = juce::jlimit (maskStartBar, juce::jmax (maskStartBar, outModel.totalBars - 1),
+                                         outModel.getMaskEnd());
+    const int spanStartTick = maskStartBar * barTicks;
+    const int spanEndTick = (maskEndBar + 1) * barTicks;
+
+    std::vector<midimaster::TrackSlot> filtered;
+    int totalNotes = 0;
+    for (const auto& slot : outModel.getSlots())
+    {
+        if (! isTicked (slot))
+            continue;
+        midimaster::TrackSlot copySlot = slot;
+        copySlot.notes.clear();
+        copySlot.pitchBends.clear();
+        copySlot.sustains.clear();
+        for (const auto& note : slot.notes)
+        {
+            if (note.startTicks >= spanStartTick && note.startTicks < spanEndTick)
+            {
+                auto n = note;
+                n.startTicks -= spanStartTick;
+                n.durTicks = juce::jmin (n.durTicks, spanEndTick - note.startTicks);
+                copySlot.notes.push_back (n);
+                ++totalNotes;
+            }
+        }
+        for (const auto& bend : slot.pitchBends)
+        {
+            if (bend.timeTicks >= spanStartTick && bend.timeTicks < spanEndTick)
+            {
+                auto b = bend;
+                b.timeTicks -= spanStartTick;
+                copySlot.pitchBends.push_back (b);
+            }
+        }
+        for (const auto& sus : slot.sustains)
+        {
+            if (sus.timeTicks >= spanStartTick && sus.timeTicks < spanEndTick)
+            {
+                auto s = sus;
+                s.timeTicks -= spanStartTick;
+                copySlot.sustains.push_back (s);
+            }
+        }
+        filtered.push_back (std::move (copySlot));
+    }
+
+    if (filtered.empty() || totalNotes == 0)
+    {
+        error = "No ticked infill notes in bars " + juce::String (maskStartBar + 1)
+                + "-" + juce::String (maskEndBar + 1) + " to export.";
+        return false;
+    }
+
+    outModel.getSlots() = std::move (filtered);
+    outModel.totalBars = maskEndBar - maskStartBar + 1;
+    outModel.setMaskSpan (0, outModel.totalBars - 1);
+    return true;
+}
+
+void MidiMasterAudioProcessorEditor::exportMidi (bool infillOnly)
+{
+    midimaster::ArrangementModel testModel;
+    juce::String prepError;
+    if (! buildExportModel (infillOnly, testModel, prepError))
+    {
+        updateStatus (prepError, amber);
+        return;
+    }
+
+    const int barStart = model().getMaskStart() + 1;
+    const int barEnd = model().getMaskEnd() + 1;
+    const juce::String defaultName = infillOnly
+        ? ("MidiMaster_Infill_bars" + juce::String (barStart) + "-" + juce::String (barEnd) + ".mid")
+        : "MidiMaster_Full.mid";
+
+    fileChooser = std::make_unique<juce::FileChooser> (
+        infillOnly ? "Export Infill MIDI clip" : "Export Full MIDI arrangement",
+        juce::File::getSpecialLocation (juce::File::userDesktopDirectory).getChildFile (defaultName),
+        "*.mid");
     juce::Component::SafePointer<MidiMasterAudioProcessorEditor> safeThis (this);
     fileChooser->launchAsync (juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles,
-                              [safeThis] (const juce::FileChooser& chooser)
+                              [safeThis, infillOnly] (const juce::FileChooser& chooser)
     {
         if (safeThis == nullptr)
             return;
@@ -588,18 +926,51 @@ void MidiMasterAudioProcessorEditor::exportMidi()
             if (! target.hasFileExtension (".mid"))
                 target = target.withFileExtension (".mid");
             juce::String error;
-            auto exportModel = safeThis->model();
-            if (safeThis->previewActive)
-                exportModel.getSlots() = safeThis->exportSlots;
-            if (exportModel.exportMidiFile (target, false, error))
+            midimaster::ArrangementModel exportModel;
+            if (safeThis->buildExportModel (infillOnly, exportModel, error)
+                && exportModel.exportMidiFile (target, false, error))
+            {
                 safeThis->updateStatus ("Exported " + target.getFileName()
-                                            + " | open it in MuseScore/Cubase to verify",
+                                            + (infillOnly ? " (infill only)" : " (full arrangement)"),
                                         teal);
+            }
             else
+            {
                 safeThis->updateStatus (error, amber);
+            }
         }
         safeThis->fileChooser.reset();
     });
+}
+
+void MidiMasterAudioProcessorEditor::dragMidiOut (bool infillOnly)
+{
+    midimaster::ArrangementModel exportModel;
+    juce::String error;
+    if (! buildExportModel (infillOnly, exportModel, error))
+    {
+        updateStatus (error, amber);
+        return;
+    }
+
+    auto tempDir = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("MidiMasterDrag");
+    tempDir.createDirectory();
+    const int barStart = model().getMaskStart() + 1;
+    const int barEnd = model().getMaskEnd() + 1;
+    const juce::String fileName = infillOnly
+        ? ("MidiMaster_Infill_bars" + juce::String (barStart) + "-" + juce::String (barEnd) + ".mid")
+        : "MidiMaster_Full.mid";
+    auto tempFile = tempDir.getChildFile (fileName);
+    if (! exportModel.exportMidiFile (tempFile, false, error))
+    {
+        updateStatus (error, amber);
+        return;
+    }
+
+    updateStatus ("Dragging " + fileName + " -> drop into your DAW or folder", teal);
+    internalDragActive = true;
+    juce::DragAndDropContainer::performExternalDragDropOfFiles ({ tempFile.getFullPathName() }, false, this);
+    internalDragActive = false;
 }
 
 void MidiMasterAudioProcessorEditor::addSelectedInstrument()
@@ -657,6 +1028,226 @@ void MidiMasterAudioProcessorEditor::chooseSoundFont()
     });
 }
 
+void MidiMasterAudioProcessorEditor::openSuggestMenu()
+{
+    struct GenreDef { const char* id; const char* label; };
+    struct RhythmDef { const char* id; const char* label; };
+
+    const GenreDef genres[] = {
+        { "bolero",    "Bolero / Rumba" },
+        { "ballad",    "Pop / Ballad" },
+        { "folk",      "Vietnamese Folk" },
+        { "cinematic", "Cinematic / Orchestral" },
+        { "jazz",      "Jazz / Bossa" },
+        { "lofi",      "Lo-fi / Chill" }
+    };
+    const RhythmDef rhythms[] = {
+        { "breathing",  "Breathing / Counterpoint (leave space for lead)" },
+        { "steady",     "Steady Groove (on-beat anchor)" },
+        { "syncopated", "Syncopated / Arpeggio (off-beat movement)" },
+        { "dense",      "Lush / Dense (fuller backing)" }
+    };
+
+    juce::PopupMenu menu;
+    int itemId = 1;
+    std::vector<std::tuple<int, juce::String, juce::String, juce::String>> actions;
+
+    for (const auto& g : genres)
+    {
+        juce::PopupMenu sub;
+        for (const auto& r : rhythms)
+        {
+            sub.addItem (itemId, r.label);
+            actions.emplace_back (itemId, juce::String (g.id), juce::String (r.id),
+                                  juce::String (g.label) + " · " + juce::String (r.label).upToFirstOccurrenceOf (" (", false, false));
+            ++itemId;
+        }
+        menu.addSubMenu (g.label, sub);
+    }
+
+    juce::Component::SafePointer<MidiMasterAudioProcessorEditor> safeThis (this);
+    menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&suggestButton),
+                        [safeThis, actions] (int chosenId)
+    {
+        if (safeThis == nullptr || chosenId <= 0)
+            return;
+        for (const auto& [id, gId, rId, label] : actions)
+        {
+            if (id == chosenId)
+            {
+                safeThis->applyArrangerSuggestion (gId, rId, label);
+                break;
+            }
+        }
+    });
+}
+
+void MidiMasterAudioProcessorEditor::applyArrangerSuggestion (const juce::String& genreId,
+                                                              const juce::String& rhythmId,
+                                                              const juce::String& displayLabel)
+{
+    const auto& arrangement = model();
+    const int barCount = juce::jmax (1, arrangement.totalBars);
+    const int barTicks = juce::jmax (1, arrangement.getBarTicks());
+    const int maskStartBar = juce::jlimit (0, barCount - 1, arrangement.getMaskStart());
+    const int maskEndBar = juce::jlimit (maskStartBar, barCount - 1, arrangement.getMaskEnd());
+    const int spanBars = juce::jmax (1, maskEndBar - maskStartBar + 1);
+    const int spanStartTick = maskStartBar * barTicks;
+    const int spanEndTick = (maskEndBar + 1) * barTicks;
+
+    // 1) Overall song density (non-drum notes/bar)
+    int songNotes = 0;
+    int lockedSpanNotes = 0;
+    int leadSpanNotes = 0;
+    int nTargets = 0;
+    int nLocked = 0;
+    int targetAnchorOnly = 0;
+    std::vector<int> leadPitches;
+
+    for (const auto& slot : arrangement.getSlots())
+    {
+        if (slot.isMuted())
+            continue;
+        if (! slot.isDrum)
+            songNotes += static_cast<int> (slot.notes.size());
+
+        const bool ticked = isTicked (slot);
+        if (ticked)
+        {
+            ++nTargets;
+            if (slot.roleId == 2 || slot.roleId == 5) // HARMONY_PAD or BASS
+                ++targetAnchorOnly;
+            continue;
+        }
+
+        ++nLocked;
+        if (slot.isDrum)
+            continue;
+
+        const bool isLeadRole = (slot.roleId == 0 || slot.roleId == 1); // MELODY_LEAD or COUNTER_ARP
+        for (const auto& note : slot.notes)
+        {
+            if (note.startTicks >= spanStartTick && note.startTicks < spanEndTick)
+            {
+                ++lockedSpanNotes;
+                if (isLeadRole)
+                {
+                    ++leadSpanNotes;
+                    leadPitches.push_back (note.pitch);
+                }
+            }
+        }
+    }
+
+    const double songNotesPerBar = static_cast<double> (songNotes) / static_cast<double> (barCount);
+    const double spanLockedPerBar = static_cast<double> (lockedSpanNotes) / static_cast<double> (spanBars);
+    const double lockedDensityRatio = songNotesPerBar > 0.5 ? (spanLockedPerBar / songNotesPerBar) : 1.0;
+    const double leadPerBar = static_cast<double> (leadSpanNotes) / static_cast<double> (spanBars);
+    const double leadBusyRatio = juce::jlimit (0.0, 3.0, leadPerBar / 6.0);
+
+    int avoidLow = -1;
+    int avoidHigh = -1;
+    if (leadPitches.size() >= 3)
+    {
+        std::sort (leadPitches.begin(), leadPitches.end());
+        const int medianPitch = leadPitches[leadPitches.size() / 2];
+        avoidLow = juce::jmax (0, medianPitch - 5);
+        avoidHigh = juce::jmin (127, medianPitch + 5);
+    }
+
+    double baseCreat = 0.50;
+    double baseDens = 0.45;
+    double baseExpr = 0.72;
+    double chordBias = 1.35;
+
+    if (genreId == "bolero")         { baseCreat = 0.48; baseDens = 0.45; baseExpr = 0.74; chordBias = 1.55; }
+    else if (genreId == "ballad")    { baseCreat = 0.42; baseDens = 0.38; baseExpr = 0.78; chordBias = 1.50; }
+    else if (genreId == "folk")      { baseCreat = 0.52; baseDens = 0.46; baseExpr = 0.82; chordBias = 1.40; }
+    else if (genreId == "cinematic") { baseCreat = 0.58; baseDens = 0.55; baseExpr = 0.85; chordBias = 1.45; }
+    else if (genreId == "jazz")      { baseCreat = 0.66; baseDens = 0.52; baseExpr = 0.76; chordBias = 1.65; }
+    else if (genreId == "lofi")      { baseCreat = 0.44; baseDens = 0.36; baseExpr = 0.64; chordBias = 1.45; }
+
+    double breathingBias = 0.20;
+    double registerPenalty = 0.0;
+    if (rhythmId == "breathing")
+    {
+        baseDens -= 0.14;
+        breathingBias = 0.50;
+        registerPenalty = 0.55;
+    }
+    else if (rhythmId == "steady")
+    {
+        baseCreat -= 0.06;
+        breathingBias = 0.20;
+    }
+    else if (rhythmId == "syncopated")
+    {
+        baseCreat += 0.07;
+        baseDens += 0.05;
+        breathingBias = 0.30;
+        registerPenalty = 0.45;
+    }
+    else if (rhythmId == "dense")
+    {
+        baseCreat += 0.04;
+        baseDens += 0.16;
+        breathingBias = 0.10;
+    }
+
+    // Context adaptation from the 3 analysis layers
+    if (leadBusyRatio > 0.8)
+    {
+        baseDens -= juce::jmin (0.16, (leadBusyRatio - 0.8) * 0.10);
+        breathingBias += 0.25;
+        if (registerPenalty <= 0.0)
+            registerPenalty = 0.45;
+    }
+    else if (lockedDensityRatio < 0.6 && nLocked > 0)
+    {
+        baseDens += 0.10;
+    }
+
+    if (nTargets >= 2)
+        baseDens -= 0.06 * static_cast<double> (juce::jmin (3, nTargets - 1));
+
+    if (nTargets > 0 && targetAnchorOnly == nTargets)
+    {
+        baseCreat = juce::jmin (baseCreat, 0.46);
+        baseDens = juce::jmin (baseDens, 0.46);
+    }
+
+    const float finalCreat = static_cast<float> (juce::jlimit (0.15, 0.88, baseCreat));
+    const float finalDens = static_cast<float> (juce::jlimit (0.15, 0.85, baseDens));
+    const float finalExpr = static_cast<float> (juce::jlimit (0.30, 0.95, baseExpr));
+
+    creativitySlider.setValue (finalCreat, juce::sendNotificationSync);
+    densitySlider.setValue (finalDens, juce::sendNotificationSync);
+    expressionSlider.setValue (finalExpr, juce::sendNotificationSync);
+
+    auto& g = model().arrangerGuidance;
+    g.active = true;
+    g.genre = genreId;
+    g.rhythm = rhythmId;
+    g.lockedDensityRatio = lockedDensityRatio;
+    g.leadBusyRatio = leadBusyRatio;
+    g.breathingBias = breathingBias;
+    g.registerPenalty = registerPenalty;
+    g.avoidPitchLow = avoidLow;
+    g.avoidPitchHigh = avoidHigh;
+    g.chordBias = chordBias;
+
+    juce::String noteRangeMsg;
+    if (avoidLow >= 0 && registerPenalty > 0.0)
+        noteRangeMsg = " | breathing around MIDI " + juce::String (avoidLow) + "-" + juce::String (avoidHigh);
+
+    updateStatus ("Suggest: " + displayLabel
+                      + " | span ratio " + juce::String (lockedDensityRatio, 2) + "x"
+                      + (leadBusyRatio > 0.8 ? ", lead busy" : ", space open")
+                      + noteRangeMsg,
+                  teal);
+    refreshEstimateHint();
+}
+
 void MidiMasterAudioProcessorEditor::generateMidi()
 {
     std::vector<int> targets;
@@ -674,6 +1265,12 @@ void MidiMasterAudioProcessorEditor::generateMidi()
     auto generationModel = model();
     if (previewActive)
         generationModel.getSlots() = exportSlots;
+    generationModel.creativity = static_cast<float> (creativitySlider.getValue());
+    generationModel.noteDensity = static_cast<float> (densitySlider.getValue());
+    generationModel.expressionDepth = static_cast<float> (expressionSlider.getValue());
+    model().creativity = generationModel.creativity;
+    model().noteDensity = generationModel.noteDensity;
+    model().expressionDepth = generationModel.expressionDepth;
     const int requestedVariants = juce::jlimit (1, 6, variantCountBox.getSelectedId());
     auto payload = generationModel.buildVariantsPayload (targets, requestedVariants);
     const auto progressionText = progressionEditor.getText().trim();
@@ -697,16 +1294,25 @@ void MidiMasterAudioProcessorEditor::generateMidi()
         }
     }
     const auto revision = ++generationRevision;
+    const int nTargets = static_cast<int> (targets.size());
+    const int nBars = juce::jmax (1, model().maskEnd - model().maskStart + 1);
+    const double estSec = estimateGenerationSeconds();
+    generating = true;
+    generateStartMs = juce::Time::getMillisecondCounterHiRes();
+    generateEstimatedMs = estSec * 1000.0;
     generateButton.setEnabled (false);
     stopAudition();
-    updateStatus ("Generating " + juce::String (requestedVariants) + " ranked options for " + juce::String (static_cast<int> (targets.size()))
-                      + " instrument(s), bars " + juce::String (model().maskStart + 1) + "-"
+    startTimer (50);
+    updateStatus ("Generating " + juce::String (requestedVariants) + " ranked options (~"
+                      + juce::String (juce::roundToInt (estSec)) + "s est) for "
+                      + juce::String (nTargets) + " instrument(s), bars "
+                      + juce::String (model().maskStart + 1) + "-"
                       + juce::String (model().maskEnd + 1) + "...",
                   amber);
-    repaint();
+    refreshFromModel();
 
     juce::Component::SafePointer<MidiMasterAudioProcessorEditor> safeThis (this);
-    std::thread ([safeThis, url, payload, revision]
+    std::thread ([safeThis, url, payload, revision, nTargets, nBars, requestedVariants]
     {
         int httpStatus = 0;
         const auto result = postJson (url, "/generate", payload, httpStatus);
@@ -748,21 +1354,31 @@ void MidiMasterAudioProcessorEditor::generateMidi()
                 error = "Sidecar returned no variant slots";
         }
 
-        juce::MessageManager::callAsync ([safeThis, parsed, error, revision] () mutable
+        juce::MessageManager::callAsync ([safeThis, parsed, error, revision, nTargets, nBars, requestedVariants] () mutable
         {
             if (safeThis == nullptr)
                 return;
+            const double actualSec = (juce::Time::getMillisecondCounterHiRes() - safeThis->generateStartMs) / 1000.0;
+            safeThis->generating = false;
+            if (! safeThis->auditioning)
+                safeThis->stopTimer();
             safeThis->generateButton.setEnabled (true);
             if (revision != safeThis->generationRevision)
             {
                 safeThis->updateStatus ("Generation result discarded after arrangement changed", amber);
+                safeThis->refreshFromModel();
                 return;
             }
             if (! error.isEmpty())
             {
                 safeThis->updateStatus (error, amber);
-                safeThis->rebuildVariantButtons();
+                safeThis->refreshFromModel();
                 return;
+            }
+            if (actualSec > 0.5)
+            {
+                const double units = static_cast<double> (juce::jmax (1, nTargets * nBars * requestedVariants));
+                safeThis->lastSecPerUnit = juce::jlimit (0.1, 8.0, juce::jmax (0.2, actualSec - 1.0) / units);
             }
 
             auto previewModel = safeThis->model();
@@ -787,7 +1403,8 @@ void MidiMasterAudioProcessorEditor::generateMidi()
                 safeThis->updateStatus (mergeError, amber);
             else
                 safeThis->updateStatus (juce::String (static_cast<int> (safeThis->variants.size()))
-                                            + " ranked options ready | click a version to audition, then Accept",
+                                            + " ranked options ready (" + juce::String (actualSec, 1)
+                                            + "s) | click a version, then Drag or Export",
                                         teal);
             safeThis->refreshFromModel();
         });
@@ -818,9 +1435,9 @@ void MidiMasterAudioProcessorEditor::previewVariant (int index)
     rebuildVariantButtons();
     refreshFromModel();
     startAudition();
-    updateStatus ("Auditioning variant " + juce::String (index + 1) + " | score "
+    updateStatus ("Selected variant " + juce::String (index + 1) + " | score "
                       + juce::String (variants[static_cast<size_t> (index)].score, 2)
-                      + " | press Accept if you like it",
+                      + " | ready to Drag or Export",
                   teal);
 }
 
@@ -831,8 +1448,8 @@ void MidiMasterAudioProcessorEditor::startAudition()
         auditionStartMs = juce::Time::getMillisecondCounterHiRes() - auditionPausedMs;
         auditioning = true;
         model().auditionPlaying = true;
-        playButton.setButtonText ("Pause");
-        startTimer (10);
+        playButton.setActive (true);
+        startTimer (16);
         repaint();
         return;
     }
@@ -903,8 +1520,8 @@ void MidiMasterAudioProcessorEditor::startAudition()
     auditionStartMs = juce::Time::getMillisecondCounterHiRes();
     auditioning = true;
     model().auditionPlaying = true;
-    playButton.setButtonText ("Pause");
-    startTimer (10);
+    playButton.setActive (true);
+    startTimer (16);
     repaint();
 }
 
@@ -912,37 +1529,104 @@ void MidiMasterAudioProcessorEditor::stopAudition()
 {
     if (auditioning)
     {
-        stopTimer();
+        if (! generating)
+            stopTimer();
         auditioning = false;
     }
     audioProcessor.enqueueWorkerAllNotesOff();
     model().auditionPlaying = false;
-    playButton.setButtonText ("Play");
+    playButton.setActive (false);
+    repaint();
+}
+
+double MidiMasterAudioProcessorEditor::currentPlayheadMs() const noexcept
+{
+    if (auditioning)
+        return juce::jmax (0.0, juce::Time::getMillisecondCounterHiRes() - auditionStartMs);
+    return juce::jmax (0.0, auditionPausedMs);
+}
+
+double MidiMasterAudioProcessorEditor::totalArrangementMs() const noexcept
+{
+    const double bpm = juce::jlimit (20.0, 400.0, model().dawSync ? model().hostBpm : model().manualBpm);
+    const double ticksPerBeat = juce::jmax (1, model().ticksPerBeat);
+    const double msPerTick = 60000.0 / (bpm * ticksPerBeat);
+    const double arrangementMs = static_cast<double> (juce::jmax (1, model().totalBars))
+                                 * static_cast<double> (juce::jmax (1, model().getBarTicks())) * msPerTick;
+    return juce::jmax (arrangementMs, auditionEndMs);
+}
+
+float MidiMasterAudioProcessorEditor::getGridBarWidth (int viewportWidth) const noexcept
+{
+    const int barCount = juce::jmax (1, model().totalBars);
+    const float baseWidth = static_cast<float> (juce::jmax (1, viewportWidth)) / static_cast<float> (barCount);
+    return baseWidth * static_cast<float> (gridZoom);
+}
+
+void MidiMasterAudioProcessorEditor::setGridZoom (double newZoom, double anchorScreenX)
+{
+    const int x0 = trackHeaderWidth();
+    const int viewportWidth = juce::jmax (1, getWidth() - 8 - x0);
+    const double clampedZoom = juce::jlimit (1.0, 24.0, newZoom);
+    const float oldBarW = getGridBarWidth (viewportWidth);
+    const double anchorLocalX = anchorScreenX >= static_cast<double> (x0)
+        ? (anchorScreenX - static_cast<double> (x0))
+        : static_cast<double> (viewportWidth) * 0.5;
+    const double anchorBar = (gridScrollX + anchorLocalX) / juce::jmax (0.001f, oldBarW);
+
+    gridZoom = clampedZoom;
+    const float newBarW = getGridBarWidth (viewportWidth);
+    const double totalWidth = static_cast<double> (juce::jmax (1, model().totalBars)) * static_cast<double> (newBarW);
+    const double maxScroll = juce::jmax (0.0, totalWidth - static_cast<double> (viewportWidth));
+    gridScrollX = gridZoom <= 1.001
+        ? 0.0
+        : juce::jlimit (0.0, maxScroll, anchorBar * static_cast<double> (newBarW) - anchorLocalX);
     repaint();
 }
 
 void MidiMasterAudioProcessorEditor::seekAudition (double fraction)
 {
-    if (auditionEvents.empty())
-        startAudition();
-    if (auditionEvents.empty())
-        return;
+    const double totalMs = auditionEndMs > 0.0 ? auditionEndMs : totalArrangementMs();
+    seekAuditionToMs (juce::jlimit (0.0, 1.0, fraction) * totalMs);
+}
 
-    const double targetMs = juce::jlimit (0.0, auditionEndMs, fraction * auditionEndMs);
+void MidiMasterAudioProcessorEditor::seekAuditionToMs (double targetMs)
+{
+    const bool wasEmpty = auditionEvents.empty();
+    if (wasEmpty)
+    {
+        startAudition();
+        if (auditionEvents.empty())
+            return;
+    }
+
+    const double clampedMs = juce::jlimit (0.0, juce::jmax (1.0, auditionEndMs), targetMs);
     auditionCursor = static_cast<size_t> (std::lower_bound (
-        auditionEvents.begin(), auditionEvents.end(), targetMs,
+        auditionEvents.begin(), auditionEvents.end(), clampedMs,
         [] (const AuditionEvent& event, double time) { return event.timeMs < time; }) - auditionEvents.begin());
     audioProcessor.enqueueWorkerAllNotesOff();
     if (auditioning)
     {
-        auditionStartMs = juce::Time::getMillisecondCounterHiRes() - targetMs;
+        auditionStartMs = juce::Time::getMillisecondCounterHiRes() - clampedMs;
         auditionPausedMs = 0.0;
     }
     else
     {
-        auditionPausedMs = targetMs;
+        auditionPausedMs = clampedMs;
     }
     repaint();
+}
+
+void MidiMasterAudioProcessorEditor::seekAuditionAtGridX (int mouseX)
+{
+    const int x0 = trackHeaderWidth();
+    const int viewportWidth = juce::jmax (1, getWidth() - 8 - x0);
+    const float barW = getGridBarWidth (viewportWidth);
+    const double barPos = (static_cast<double> (mouseX - x0) + gridScrollX) / juce::jmax (0.001f, barW);
+    const double bpm = juce::jlimit (20.0, 400.0, model().dawSync ? model().hostBpm : model().manualBpm);
+    const double ticksPerBeat = juce::jmax (1, model().ticksPerBeat);
+    const double msPerBar = static_cast<double> (juce::jmax (1, model().getBarTicks())) * (60000.0 / (bpm * ticksPerBeat));
+    seekAuditionToMs (juce::jmax (0.0, barPos) * msPerBar);
 }
 
 void MidiMasterAudioProcessorEditor::dispatchAuditionEvent (const AuditionEvent& event)
@@ -956,6 +1640,18 @@ void MidiMasterAudioProcessorEditor::dispatchAuditionEvent (const AuditionEvent&
 
 void MidiMasterAudioProcessorEditor::timerCallback()
 {
+    if (generating)
+    {
+        const double elapsedSec = juce::jmax (0.0, (juce::Time::getMillisecondCounterHiRes() - generateStartMs) / 1000.0);
+        const double estSec = juce::jmax (1.0, generateEstimatedMs / 1000.0);
+        const double remSec = juce::jmax (0.0, estSec - elapsedSec);
+        variantHintLabel.setText ("Generating... " + juce::String (juce::roundToInt (elapsedSec)) + "s elapsed"
+                                      + (remSec > 0.5 ? "  |  ~" + juce::String (juce::roundToInt (remSec)) + "s left"
+                                                      : "  |  finishing up..."),
+                                  juce::dontSendNotification);
+        repaint();
+    }
+
     if (! auditioning)
         return;
 
@@ -974,7 +1670,10 @@ void MidiMasterAudioProcessorEditor::timerCallback()
         auditionPausedMs = 0.0;
         auditionCursor = 0;
         stopAudition();
+        return;
     }
+
+    repaint();
 }
 
 juce::Rectangle<int> MidiMasterAudioProcessorEditor::topHeaderBounds()       { return { 0, 0, 1120, 56 }; }
@@ -1012,16 +1711,45 @@ void MidiMasterAudioProcessorEditor::paint (juce::Graphics& g)
     paintSlotRows (g, matrix);
     paintVariantDock (g, dock);
 
-    g.setColour (teal.withAlpha (0.22f));
+    g.setColour (panelEdge);
     g.drawRoundedRectangle (juce::Rectangle<float> (10.0f, 132.0f, 1100.0f, 492.0f), 8.0f, 1.0f);
+}
+
+void MidiMasterAudioProcessorEditor::paintPlayhead (juce::Graphics& g, int x0, int x1,
+                                                    int topY, int bottomY, float barWidth) const
+{
+    const double bpm = juce::jlimit (20.0, 400.0, model().dawSync ? model().hostBpm : model().manualBpm);
+    const double ticksPerBeat = juce::jmax (1, model().ticksPerBeat);
+    const double msPerBar = static_cast<double> (juce::jmax (1, model().getBarTicks())) * (60000.0 / (bpm * ticksPerBeat));
+    if (msPerBar <= 0.0)
+        return;
+
+    const double barPos = currentPlayheadMs() / msPerBar;
+    const float playheadX = static_cast<float> (x0)
+                            + static_cast<float> (barPos) * barWidth
+                            - static_cast<float> (gridScrollX);
+    if (playheadX < static_cast<float> (x0) - 6.0f || playheadX > static_cast<float> (x1) + 6.0f)
+        return;
+
+    const juce::Colour playheadColour (0xfff43f5e);
+    g.setColour (playheadColour);
+    g.drawLine (playheadX, static_cast<float> (topY), playheadX, static_cast<float> (bottomY), 2.0f);
+
+    juce::Path cap;
+    cap.addTriangle (playheadX - 5.0f, static_cast<float> (topY),
+                     playheadX + 5.0f, static_cast<float> (topY),
+                     playheadX, static_cast<float> (topY + 7));
+    g.fillPath (cap);
 }
 
 void MidiMasterAudioProcessorEditor::paintChordRuler (juce::Graphics& g, juce::Rectangle<int> area)
 {
     const auto& arrangement = model();
     const int left = trackHeaderWidth();
+    const int right = area.getWidth() - 8;
+    const int viewportWidth = juce::jmax (1, right - left);
     const int barCount = juce::jmax (1, arrangement.totalBars);
-    const float barWidth = static_cast<float> (area.getWidth() - left) / static_cast<float> (barCount);
+    const float barWidth = getGridBarWidth (viewportWidth);
 
     g.setColour (juce::Colour (0xff94a3b8));
     g.setFont (juce::FontOptions (10.0f, juce::Font::bold));
@@ -1034,8 +1762,12 @@ void MidiMasterAudioProcessorEditor::paintChordRuler (juce::Graphics& g, juce::R
                     + juce::String (maskStart + 1) + "-" + juce::String (juce::jmin (barCount, maskEnd + 1)),
                 20, area.getY() + 22, left - 30, 14, juce::Justification::centredLeft);
 
-    const float maskX1 = static_cast<float> (left) + static_cast<float> (maskStart) * barWidth;
-    const float maskX2 = static_cast<float> (left) + static_cast<float> (juce::jmin (barCount, maskEnd + 1)) * barWidth;
+    juce::Graphics::ScopedSaveState clipState (g);
+    g.reduceClipRegion (juce::Rectangle<int> (left, area.getY(), viewportWidth, area.getHeight()));
+
+    const float scroll = static_cast<float> (gridScrollX);
+    const float maskX1 = static_cast<float> (left) + static_cast<float> (maskStart) * barWidth - scroll;
+    const float maskX2 = static_cast<float> (left) + static_cast<float> (juce::jmin (barCount, maskEnd + 1)) * barWidth - scroll;
     g.setColour (amber.withAlpha (0.12f));
     g.fillRect (juce::Rectangle<float> (maskX1, static_cast<float> (area.getY() + 2),
                                          juce::jmax (2.0f, maskX2 - maskX1), static_cast<float> (area.getHeight() - 4)));
@@ -1048,7 +1780,9 @@ void MidiMasterAudioProcessorEditor::paintChordRuler (juce::Graphics& g, juce::R
     g.setFont (juce::FontOptions (10.0f));
     for (int bar = 0; bar < barCount; bar += stride)
     {
-        const float x = static_cast<float> (left) + static_cast<float> (bar) * barWidth;
+        const float x = static_cast<float> (left) + static_cast<float> (bar) * barWidth - scroll;
+        if (x + barWidth * static_cast<float> (stride) < static_cast<float> (left) || x > static_cast<float> (right))
+            continue;
         g.setColour (juce::Colour (0xff334155));
         g.drawVerticalLine (static_cast<int> (x), static_cast<float> (area.getY() + 2), static_cast<float> (area.getBottom() - 2));
         const auto text = chordDisplayText (bar < raw.size() ? raw[bar] : juce::String(),
@@ -1060,6 +1794,8 @@ void MidiMasterAudioProcessorEditor::paintChordRuler (juce::Graphics& g, juce::R
                         static_cast<int> (barWidth) - 3, 18, juce::Justification::centredLeft, true);
         }
     }
+
+    paintPlayhead (g, left, right, area.getY() + 2, area.getBottom(), barWidth);
 }
 
 void MidiMasterAudioProcessorEditor::paintSlotRows (juce::Graphics& g, juce::Rectangle<int> area)
@@ -1084,9 +1820,9 @@ void MidiMasterAudioProcessorEditor::paintSlotRows (juce::Graphics& g, juce::Rec
         if (y + rowHeight > area.getBottom() - 6)
             break;
         const bool active = isTicked (slot);
-        g.setColour (slot.slotIdx == arrangement.activeSlot ? juce::Colour (0xff16243a)
-                                                            : (slot.slotIdx % 2 == 0 ? juce::Colour (0xff0f1a2b)
-                                                                                     : juce::Colour (0xff0c1524)));
+        g.setColour (slot.slotIdx == arrangement.activeSlot ? juce::Colour (0xff1c1c24)
+                                                            : (slot.slotIdx % 2 == 0 ? juce::Colour (0xff141419)
+                                                                                     : juce::Colour (0xff101014)));
         g.fillRect (4, y, leftWidth - 10, rowHeight - 1);
         g.setColour (stateColour (slot.state).withAlpha (slot.isMuted() ? 0.35f : 0.95f));
         g.fillRect (4, y, 3, rowHeight - 1);
@@ -1113,119 +1849,142 @@ void MidiMasterAudioProcessorEditor::paintPianoRoll (juce::Graphics& g, juce::Re
     const auto& slots = arrangement.getSlots();
     const int x0 = trackHeaderWidth();
     const int x1 = area.getWidth() - 8;
-    const int y0 = area.getY() + 16;
+    const int y0 = area.getY() + 72;
     const int y1 = area.getBottom() - 24;
     if (x1 <= x0 || y1 <= y0)
         return;
 
-    g.setColour (juce::Colour (0xff0d1626));
-    g.fillRect (juce::Rectangle<int> (x0, area.getY(), x1 - x0, area.getHeight()));
+    const int viewportWidth = x1 - x0;
+    g.setColour (juce::Colour (0xff0e0e12));
+    g.fillRect (juce::Rectangle<int> (x0, area.getY(), viewportWidth, area.getHeight()));
 
     const int barCount = juce::jmax (1, arrangement.totalBars);
-    const float barWidth = static_cast<float> (x1 - x0) / static_cast<float> (barCount);
+    const float barWidth = getGridBarWidth (viewportWidth);
+    const float scroll = static_cast<float> (gridScrollX);
     const int maskStart = juce::jlimit (0, barCount - 1, arrangement.getMaskStart());
     const int maskEnd = juce::jlimit (maskStart, barCount, arrangement.getMaskEnd());
-    const float maskX1 = static_cast<float> (x0) + static_cast<float> (maskStart) * barWidth;
-    const float maskX2 = static_cast<float> (x0) + static_cast<float> (juce::jmin (barCount, maskEnd + 1)) * barWidth;
-    g.setColour (amber.withAlpha (0.07f));
-    g.fillRect (juce::Rectangle<float> (maskX1, static_cast<float> (y0), juce::jmax (2.0f, maskX2 - maskX1),
-                                         static_cast<float> (y1 - y0)));
-    drawDashedVertical (g, maskX1, static_cast<float> (y0), static_cast<float> (y1), amber);
-    drawDashedVertical (g, maskX2, static_cast<float> (y0), static_cast<float> (y1), amber);
-
-    g.setColour (juce::Colour (0xff1e2b3f));
-    for (int bar = 0; bar <= barCount; ++bar)
-    {
-        const auto x = static_cast<int> (static_cast<float> (x0) + static_cast<float> (bar) * barWidth);
-        g.drawVerticalLine (x, static_cast<float> (y0), static_cast<float> (y1));
-    }
-    for (int line = 0; line <= 12; ++line)
-        g.drawHorizontalLine (y0 + (y1 - y0) * line / 12, static_cast<float> (x0), static_cast<float> (x1));
-
-    int minPitch = 127;
-    int maxPitch = 0;
-    for (const auto& slot : slots)
-    {
-        if (slot.isMuted())
-            continue;
-        for (const auto& note : slot.notes)
-        {
-            minPitch = juce::jmin (minPitch, note.pitch);
-            maxPitch = juce::jmax (maxPitch, note.pitch);
-        }
-    }
-    if (minPitch > maxPitch)
-    {
-        minPitch = 48;
-        maxPitch = 84;
-    }
-    minPitch = juce::jmax (0, minPitch - 2);
-    maxPitch = juce::jmin (127, maxPitch + 2);
-    const int pitchSpan = juce::jmax (1, maxPitch - minPitch);
-    const float rollHeight = static_cast<float> (y1 - y0);
-
-    const int activeSlot = arrangement.activeSlot;
-    const int barTicks = juce::jmax (1, arrangement.getBarTicks());
-
     const int totalNotes = arrangement.totalNoteCount();
-    const int drawBudget = totalNotes > 1500 ? 600 : totalNotes;
-    int drawnSoFar = 0;
 
-    for (const auto& slot : slots)
     {
-        if (slot.isMuted())
-            continue;
-        const bool active = slot.slotIdx == activeSlot;
-        const int step = (totalNotes > 1500 && slot.notes.size() > 150) ? static_cast<int> (slot.notes.size() / 150) : 1;
-        for (size_t ni = 0; ni < slot.notes.size() && drawnSoFar < drawBudget; ni += static_cast<size_t> (step))
-        {
-            const auto& note = slot.notes[ni];
-            const float x = static_cast<float> (x0)
-                            + static_cast<float> (note.startTicks) / static_cast<float> (barTicks) * barWidth;
-            const float width = juce::jmax (2.0f, static_cast<float> (note.durTicks)
-                                                     / static_cast<float> (barTicks) * barWidth);
-            const float y = static_cast<float> (y1)
-                            - (static_cast<float> (note.pitch - minPitch) / static_cast<float> (pitchSpan)) * rollHeight;
-            g.setColour (teal.withAlpha (active ? 0.92f : 0.24f));
-            g.fillRoundedRectangle (x, y - 1.5f, width, active ? 4.0f : 3.0f, 1.2f);
-            if (active)
-                ++renderedNoteRects;
-            ++drawnSoFar;
-        }
-    }
+        juce::Graphics::ScopedSaveState clipState (g);
+        g.reduceClipRegion (juce::Rectangle<int> (x0, y0, viewportWidth, y1 - y0));
 
-    const auto* active = arrangement.findSlot (activeSlot);
-    if (active != nullptr && ! active->isMuted())
-    {
-        const auto expression = expressionColour();
-        for (const auto& bend : active->pitchBends)
+        const float maskX1 = static_cast<float> (x0) + static_cast<float> (maskStart) * barWidth - scroll;
+        const float maskX2 = static_cast<float> (x0) + static_cast<float> (juce::jmin (barCount, maskEnd + 1)) * barWidth - scroll;
+        g.setColour (amber.withAlpha (0.07f));
+        g.fillRect (juce::Rectangle<float> (maskX1, static_cast<float> (y0), juce::jmax (2.0f, maskX2 - maskX1),
+                                             static_cast<float> (y1 - y0)));
+        drawDashedVertical (g, maskX1, static_cast<float> (y0), static_cast<float> (y1), amber);
+        drawDashedVertical (g, maskX2, static_cast<float> (y0), static_cast<float> (y1), amber);
+
+        g.setColour (juce::Colour (0xff1a1a21));
+        const int barStride = barWidth >= 14.0f ? 1 : juce::jmax (1, static_cast<int> (std::ceil (14.0f / juce::jmax (1.0f, barWidth))));
+        for (int bar = 0; bar <= barCount; bar += barStride)
         {
-            const float x = static_cast<float> (x0)
-                            + static_cast<float> (bend.timeTicks) / static_cast<float> (barTicks) * barWidth;
-            const float y = static_cast<float> (y1 - 14)
-                            - (static_cast<float> (bend.value) / 8192.0f) * 10.0f;
-            g.setColour (expression);
-            g.fillEllipse (x - 2.0f, y - 2.0f, 4.0f, 4.0f);
-            ++renderedBendPoints;
+            const auto x = static_cast<int> (static_cast<float> (x0) + static_cast<float> (bar) * barWidth - scroll);
+            if (x < x0 || x > x1)
+                continue;
+            g.drawVerticalLine (x, static_cast<float> (y0), static_cast<float> (y1));
         }
-        for (const auto& sustain : active->sustains)
+        for (int line = 0; line <= 12; ++line)
+            g.drawHorizontalLine (y0 + (y1 - y0) * line / 12, static_cast<float> (x0), static_cast<float> (x1));
+
+        int minPitch = 127;
+        int maxPitch = 0;
+        for (const auto& slot : slots)
         {
-            const float x = static_cast<float> (x0)
-                            + static_cast<float> (sustain.timeTicks) / static_cast<float> (barTicks) * barWidth;
-            g.setColour (expression.withAlpha (0.85f));
-            g.fillRoundedRectangle (x, static_cast<float> (y1 - 6), juce::jmax (4.0f, barWidth * 0.15f), 2.5f, 1.0f);
-            ++renderedSustainEvents;
+            if (slot.isMuted())
+                continue;
+            for (const auto& note : slot.notes)
+            {
+                minPitch = juce::jmin (minPitch, note.pitch);
+                maxPitch = juce::jmax (maxPitch, note.pitch);
+            }
         }
+        if (minPitch > maxPitch)
+        {
+            minPitch = 48;
+            maxPitch = 84;
+        }
+        minPitch = juce::jmax (0, minPitch - 2);
+        maxPitch = juce::jmin (127, maxPitch + 2);
+        const int pitchSpan = juce::jmax (1, maxPitch - minPitch);
+        const float rollHeight = static_cast<float> (y1 - y0);
+
+        const int activeSlot = arrangement.activeSlot;
+        const int barTicks = juce::jmax (1, arrangement.getBarTicks());
+
+        const int drawBudget = (totalNotes > 1500 && gridZoom <= 1.5) ? 600 : totalNotes;
+        int drawnSoFar = 0;
+
+        for (const auto& slot : slots)
+        {
+            if (slot.isMuted())
+                continue;
+            const bool active = slot.slotIdx == activeSlot;
+            const int step = (totalNotes > 1500 && gridZoom <= 1.5 && slot.notes.size() > 150)
+                ? static_cast<int> (slot.notes.size() / 150)
+                : 1;
+            for (size_t ni = 0; ni < slot.notes.size() && drawnSoFar < drawBudget; ni += static_cast<size_t> (step))
+            {
+                const auto& note = slot.notes[ni];
+                const float x = static_cast<float> (x0)
+                                + static_cast<float> (note.startTicks) / static_cast<float> (barTicks) * barWidth
+                                - scroll;
+                const float width = juce::jmax (2.0f, static_cast<float> (note.durTicks)
+                                                         / static_cast<float> (barTicks) * barWidth);
+                if (x + width < static_cast<float> (x0) || x > static_cast<float> (x1))
+                    continue;
+                const float y = static_cast<float> (y1)
+                                - (static_cast<float> (note.pitch - minPitch) / static_cast<float> (pitchSpan)) * rollHeight;
+                g.setColour (teal.withAlpha (active ? 0.92f : 0.24f));
+                g.fillRoundedRectangle (x, y - 1.5f, width, active ? 4.0f : 3.0f, 1.2f);
+                if (active)
+                    ++renderedNoteRects;
+                ++drawnSoFar;
+            }
+        }
+
+        const auto* active = arrangement.findSlot (activeSlot);
+        if (active != nullptr && ! active->isMuted())
+        {
+            const auto expression = expressionColour();
+            for (const auto& bend : active->pitchBends)
+            {
+                const float x = static_cast<float> (x0)
+                                + static_cast<float> (bend.timeTicks) / static_cast<float> (barTicks) * barWidth
+                                - scroll;
+                if (x < static_cast<float> (x0) || x > static_cast<float> (x1))
+                    continue;
+                const float y = static_cast<float> (y1 - 14)
+                                - (static_cast<float> (bend.value) / 8192.0f) * 10.0f;
+                g.setColour (expression);
+                g.fillEllipse (x - 2.0f, y - 2.0f, 4.0f, 4.0f);
+                ++renderedBendPoints;
+            }
+            for (const auto& sustain : active->sustains)
+            {
+                const float x = static_cast<float> (x0)
+                                + static_cast<float> (sustain.timeTicks) / static_cast<float> (barTicks) * barWidth
+                                - scroll;
+                if (x + barWidth < static_cast<float> (x0) || x > static_cast<float> (x1))
+                    continue;
+                g.setColour (expression.withAlpha (0.85f));
+                g.fillRoundedRectangle (x, static_cast<float> (y1 - 6), juce::jmax (4.0f, barWidth * 0.15f), 2.5f, 1.0f);
+                ++renderedSustainEvents;
+            }
+        }
+
+        paintPlayhead (g, x0, x1, y0, y1, barWidth);
     }
 
     g.setColour (juce::Colour (0xff64748b));
     g.setFont (juce::FontOptions (9.5f));
-    const juce::String summaryText = totalNotes > 1500
-        ? "PIANO ROLL | " + juce::String (totalNotes) + " notes loaded"
-        : (totalNotes > 0 ? "PIANO ROLL | " + juce::String (totalNotes) + " notes | bars "
-                                + juce::String (maskStart + 1) + "-" + juce::String (juce::jmin (barCount, maskEnd + 1))
-                          : "OPEN .MID TO START | selected bars will be filled");
-    g.drawText (summaryText, x0 + 8, area.getY() + 1, 460, 13, juce::Justification::centredLeft);
+    const juce::String zoomLabel = gridZoom > 1.05 ? "  |  zoom " + juce::String (gridZoom, 1) + "x" : "";
+    const juce::String summaryText = totalNotes > 0
+        ? "GRID: click to seek  |  Ctrl+Wheel zoom  |  " + juce::String (totalNotes) + " notes" + zoomLabel
+        : "OPEN .MID TO START | selected bars will be filled";
+    g.drawText (summaryText, x0 + 8, y1 + 4, viewportWidth - 16, 16, juce::Justification::centredLeft);
 }
 
 void MidiMasterAudioProcessorEditor::paintVariantDock (juce::Graphics& g, juce::Rectangle<int> area)
@@ -1236,15 +1995,28 @@ void MidiMasterAudioProcessorEditor::paintVariantDock (juce::Graphics& g, juce::
     const float y = 650.0f;
     g.setColour (panelEdge);
     g.fillRoundedRectangle (x, y, width, 5.0f, 2.5f);
-    const double totalMs = juce::jmax (1.0, auditionEndMs);
-    const double positionMs = auditioning
-        ? juce::Time::getMillisecondCounterHiRes() - auditionStartMs
-        : auditionPausedMs;
-    const float playhead = static_cast<float> (juce::jlimit (0.0, 1.0, positionMs / totalMs));
-    g.setColour (teal);
-    g.fillRoundedRectangle (x, y, width * playhead, 5.0f, 2.5f);
-    g.setColour (juce::Colours::white);
-    g.fillEllipse (x + width * playhead - 4.0f, y - 1.5f, 8.0f, 8.0f);
+    if (generating)
+    {
+        const double elapsedMs = juce::jmax (0.0, juce::Time::getMillisecondCounterHiRes() - generateStartMs);
+        const double estMs = juce::jmax (1000.0, generateEstimatedMs);
+        const float progress = static_cast<float> (juce::jlimit (0.04, 0.95, elapsedMs / estMs));
+        g.setColour (amber.withAlpha (0.28f));
+        g.fillRoundedRectangle (x, y, width, 5.0f, 2.5f);
+        g.setColour (amber);
+        g.fillRoundedRectangle (x, y, width * progress, 5.0f, 2.5f);
+    }
+    else
+    {
+        const double totalMs = juce::jmax (1.0, auditionEndMs);
+        const double positionMs = auditioning
+            ? juce::Time::getMillisecondCounterHiRes() - auditionStartMs
+            : auditionPausedMs;
+        const float playhead = static_cast<float> (juce::jlimit (0.0, 1.0, positionMs / totalMs));
+        g.setColour (teal);
+        g.fillRoundedRectangle (x, y, width * playhead, 5.0f, 2.5f);
+        g.setColour (juce::Colours::white);
+        g.fillEllipse (x + width * playhead - 4.0f, y - 1.5f, 8.0f, 8.0f);
+    }
     if (! variants.empty())
     {
         const auto& variant = variants[static_cast<size_t> (juce::jlimit (0, static_cast<int> (variants.size()) - 1,
@@ -1263,23 +2035,39 @@ void MidiMasterAudioProcessorEditor::resized()
     importButton.setBounds (210, 12, 110, 32);
     soundFontButton.setBounds (328, 12, 200, 32);
     deviceBox.setBounds (534, 12, 114, 32);
-    playButton.setBounds (656, 12, 60, 32);
-    stopButton.setBounds (720, 12, 60, 32);
-    statusLabel.setBounds (788, 12, 318, 32);
+    playButton.setBounds (656, 12, 54, 32);
+    stopButton.setBounds (716, 12, 54, 32);
+    statusLabel.setBounds (780, 12, 326, 32);
 
     tracksLabel.setBounds (16, 132, 270, 18);
     addInstrumentBox.setBounds (16, 154, 190, 26);
     addInstrumentButton.setBounds (210, 154, 64, 26);
-    progressionLabel.setBounds (300, 146, 360, 16);
-    progressionEditor.setBounds (300, 164, 520, 26);
+    progressionLabel.setBounds (300, 144, 280, 14);
+    progressionEditor.setBounds (300, 162, 280, 26);
 
-    variantHintLabel.setBounds (16, 634, 700, 14);
-    variantCountBox.setBounds (16, 660, 104, 28);
-    generateButton.setBounds (126, 656, 102, 34);
+    arrangerLabel.setBounds (588, 144, 68, 14);
+    suggestButton.setBounds (588, 162, 68, 26);
+
+    creativityLabel.setBounds (664, 144, 108, 14);
+    creativitySlider.setBounds (660, 160, 114, 28);
+    densityLabel.setBounds (776, 144, 108, 14);
+    densitySlider.setBounds (772, 160, 114, 28);
+    expressionLabel.setBounds (888, 144, 108, 14);
+    expressionSlider.setBounds (884, 160, 114, 28);
+
+    zoomOutButton.setBounds (1006, 162, 28, 26);
+    zoomFitButton.setBounds (1037, 162, 34, 26);
+    zoomInButton.setBounds (1074, 162, 28, 26);
+
+    variantHintLabel.setBounds (16, 634, 860, 14);
+    variantCountBox.setBounds (16, 660, 98, 28);
+    generateButton.setBounds (120, 656, 96, 34);
     for (int i = 0; i < 6; ++i)
-        variantButtons[i].setBounds (236 + i * 92, 656, 86, 34);
-    acceptButton.setBounds (794, 656, 104, 34);
-    exportMidiButton.setBounds (906, 656, 198, 34);
+        variantButtons[i].setBounds (222 + i * 89, 656, 85, 34);
+    exportInfillButton.setBounds (762, 656, 82, 34);
+    exportFullButton.setBounds (848, 656, 80, 34);
+    dragInfillButton.setBounds (934, 656, 84, 34);
+    dragFullButton.setBounds (1022, 656, 82, 34);
 
     layoutLayerRows();
 }
@@ -1294,16 +2082,30 @@ void MidiMasterAudioProcessorEditor::mouseDown (const juce::MouseEvent& e)
     }
     const auto ruler = chordRulerBounds().withWidth (getWidth());
     const int left = trackHeaderWidth();
-    if (ruler.contains (e.getPosition()) && e.x >= left)
+    const int right = getWidth() - 8;
+    if (ruler.contains (e.getPosition()) && e.x >= left && e.x <= right)
     {
         const int barCount = juce::jmax (1, model().totalBars);
-        const float barWidth = static_cast<float> (ruler.getWidth() - left) / static_cast<float> (barCount);
-        const int bar = juce::jlimit (0, barCount - 1, static_cast<int> ((e.x - left) / juce::jmax (1.0f, barWidth)));
+        const float barWidth = getGridBarWidth (right - left);
+        const int bar = juce::jlimit (0, barCount - 1,
+                                      static_cast<int> ((static_cast<double> (e.x - left) + gridScrollX)
+                                                        / juce::jmax (0.001f, barWidth)));
         dragAnchorBar = bar;
         ++generationRevision;
         model().setMaskSpan (bar, bar);
+        refreshEstimateHint();
         updateStatus ("Selected bar " + juce::String (bar + 1) + " | drag to extend the range", amber);
         repaint();
+        return;
+    }
+
+    const auto matrix = matrixBounds().withWidth (getWidth());
+    const int gridTop = matrix.getY() + 72;
+    const int gridBottom = matrix.getBottom() - 24;
+    if (e.x >= left && e.x <= right && e.y >= gridTop && e.y <= gridBottom)
+    {
+        gridScrubDragging = true;
+        seekAuditionAtGridX (e.x);
     }
 }
 
@@ -1315,16 +2117,25 @@ void MidiMasterAudioProcessorEditor::mouseDrag (const juce::MouseEvent& e)
                       / static_cast<double> (getWidth() - 36));
         return;
     }
+    if (gridScrubDragging)
+    {
+        seekAuditionAtGridX (juce::jlimit (trackHeaderWidth(), getWidth() - 8, e.x));
+        return;
+    }
     const auto ruler = chordRulerBounds().withWidth (getWidth());
     const int left = trackHeaderWidth();
+    const int right = getWidth() - 8;
     if (e.y >= ruler.getY() && e.y <= ruler.getBottom() + 40 && e.x >= left)
     {
         const int barCount = juce::jmax (1, model().totalBars);
-        const float barWidth = static_cast<float> (ruler.getWidth() - left) / static_cast<float> (barCount);
-        const int bar = juce::jlimit (0, barCount - 1, static_cast<int> ((e.x - left) / juce::jmax (1.0f, barWidth)));
+        const float barWidth = getGridBarWidth (right - left);
+        const int bar = juce::jlimit (0, barCount - 1,
+                                      static_cast<int> ((static_cast<double> (juce::jlimit (left, right, e.x) - left) + gridScrollX)
+                                                        / juce::jmax (0.001f, barWidth)));
         const int bStart = juce::jmin (dragAnchorBar, bar);
         const int bEnd = juce::jmax (dragAnchorBar, bar);
         model().setMaskSpan (bStart, bEnd);
+        refreshEstimateHint();
         updateStatus ("Selected bars " + juce::String (bStart + 1) + "-" + juce::String (bEnd + 1), amber);
         repaint();
     }
@@ -1333,4 +2144,103 @@ void MidiMasterAudioProcessorEditor::mouseDrag (const juce::MouseEvent& e)
 void MidiMasterAudioProcessorEditor::mouseUp (const juce::MouseEvent&)
 {
     scrubDragging = false;
+    gridScrubDragging = false;
+}
+
+bool MidiMasterAudioProcessorEditor::keyPressed (const juce::KeyPress& key)
+{
+    if (progressionEditor.hasKeyboardFocus (true))
+        return false;
+
+    if (key == juce::KeyPress::spaceKey)
+    {
+        if (auditioning)
+        {
+            auditionPausedMs = juce::Time::getMillisecondCounterHiRes() - auditionStartMs;
+            stopAudition();
+        }
+        else
+        {
+            startAudition();
+        }
+        return true;
+    }
+    if (key == juce::KeyPress::escapeKey || key == juce::KeyPress::homeKey)
+    {
+        auditionPausedMs = 0.0;
+        auditionCursor = 0;
+        stopAudition();
+        return true;
+    }
+    if (key.getModifiers().isCommandDown())
+    {
+        const auto ch = juce::CharacterFunctions::toLowerCase (key.getTextCharacter());
+        if (ch == 'o') { importMidi(); return true; }
+        if (ch == 'g') { generateMidi(); return true; }
+        if (ch == 'e') { exportMidi (key.getModifiers().isShiftDown()); return true; }
+        if (ch == '=' || ch == '+') { setGridZoom (gridZoom * 1.35); return true; }
+        if (ch == '-') { setGridZoom (gridZoom / 1.35); return true; }
+        if (ch == '0') { setGridZoom (1.0); return true; }
+    }
+    if (key == juce::KeyPress::leftKey || key == juce::KeyPress::rightKey)
+    {
+        const double bpm = juce::jlimit (20.0, 400.0, model().dawSync ? model().hostBpm : model().manualBpm);
+        const double ticksPerBeat = juce::jmax (1, model().ticksPerBeat);
+        const double msPerBar = static_cast<double> (juce::jmax (1, model().getBarTicks())) * (60000.0 / (bpm * ticksPerBeat));
+        const double step = key == juce::KeyPress::rightKey ? msPerBar : -msPerBar;
+        seekAuditionToMs (currentPlayheadMs() + step);
+        return true;
+    }
+
+    const auto c = key.getTextCharacter();
+    if (c >= '1' && c <= '6')
+    {
+        const int idx = static_cast<int> (c - '1');
+        if (idx < static_cast<int> (variants.size()))
+        {
+            previewVariant (idx);
+            return true;
+        }
+    }
+    if (c == 'g' || c == 'G')
+    {
+        generateMidi();
+        return true;
+    }
+
+    return false;
+}
+
+void MidiMasterAudioProcessorEditor::mouseWheelMove (const juce::MouseEvent& e,
+                                                     const juce::MouseWheelDetails& wheel)
+{
+    const int left = trackHeaderWidth();
+    const int right = getWidth() - 8;
+    const auto matrix = matrixBounds().withWidth (getWidth());
+    const auto ruler = chordRulerBounds().withWidth (getWidth());
+    const bool overTimeline = e.x >= left && e.x <= right
+        && (ruler.contains (e.getPosition()) || (e.y >= matrix.getY() + 72 && e.y <= matrix.getBottom()));
+    if (! overTimeline)
+    {
+        AudioProcessorEditor::mouseWheelMove (e, wheel);
+        return;
+    }
+
+    if (e.mods.isCtrlDown() || e.mods.isCommandDown())
+    {
+        const double factor = wheel.deltaY >= 0.0f ? 1.25 : 0.8;
+        setGridZoom (gridZoom * factor, static_cast<double> (e.x));
+        return;
+    }
+
+    if (gridZoom > 1.001)
+    {
+        const int viewportWidth = juce::jmax (1, right - left);
+        const float barW = getGridBarWidth (viewportWidth);
+        const double totalWidth = static_cast<double> (juce::jmax (1, model().totalBars)) * static_cast<double> (barW);
+        const double maxScroll = juce::jmax (0.0, totalWidth - static_cast<double> (viewportWidth));
+        const double delta = (std::abs (wheel.deltaX) > std::abs (wheel.deltaY) ? -wheel.deltaX : -wheel.deltaY) * 180.0;
+        gridScrollX = juce::jlimit (0.0, maxScroll, gridScrollX + delta);
+        repaint();
+    }
 }

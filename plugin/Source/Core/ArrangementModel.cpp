@@ -1097,9 +1097,9 @@ juce::var ArrangementModel::buildGeneratePayload (bool infill, int targetSlotIdx
     object->setProperty ("bars", totalBars);
     object->setProperty ("bpm", dawSync ? hostBpm : manualBpm);
     object->setProperty ("time_sig", juce::String (timeSigNum) + "_" + juce::String (timeSigDen));
-    object->setProperty ("scale", "PENTATONIC");
-    object->setProperty ("root_pc", 2);
-    object->setProperty ("scale_lock", true);
+    object->setProperty ("scale", infill ? "OTHER" : "PENTATONIC");
+    object->setProperty ("root_pc", infill ? 0 : 2);
+    object->setProperty ("scale_lock", ! infill);
     if (! infill)
         object->setProperty ("preset", presetId.isNotEmpty() ? presetId : presetIdForName (presetName));
 
@@ -1174,12 +1174,26 @@ juce::var ArrangementModel::buildGeneratePayload (bool infill, int targetSlotIdx
     }
 
     juce::var sampling (new juce::DynamicObject());
-    sampling.getDynamicObject()->setProperty ("temperature", 0.5 + static_cast<double> (creativity) * 0.9);
+    sampling.getDynamicObject()->setProperty ("temperature", 0.65 + static_cast<double> (creativity) * 0.50);
     sampling.getDynamicObject()->setProperty ("top_p", 0.94);
     sampling.getDynamicObject()->setProperty ("density", densityLabel);
     sampling.getDynamicObject()->setProperty ("density_bias", (static_cast<double> (noteDensity) - 0.5) * 0.8);
     sampling.getDynamicObject()->setProperty ("expression_depth", static_cast<double> (expressionDepth));
-    sampling.getDynamicObject()->setProperty ("chord_bias", 1.25);
+    sampling.getDynamicObject()->setProperty ("chord_bias", arrangerGuidance.active ? arrangerGuidance.chordBias : 1.25);
+    if (arrangerGuidance.active)
+    {
+        juce::var guidance (new juce::DynamicObject());
+        auto* gObj = guidance.getDynamicObject();
+        gObj->setProperty ("genre", arrangerGuidance.genre);
+        gObj->setProperty ("rhythm", arrangerGuidance.rhythm);
+        gObj->setProperty ("locked_density_ratio", arrangerGuidance.lockedDensityRatio);
+        gObj->setProperty ("lead_busy_ratio", arrangerGuidance.leadBusyRatio);
+        gObj->setProperty ("breathing_bias", arrangerGuidance.breathingBias);
+        gObj->setProperty ("register_penalty", arrangerGuidance.registerPenalty);
+        gObj->setProperty ("avoid_pitch_low", arrangerGuidance.avoidPitchLow);
+        gObj->setProperty ("avoid_pitch_high", arrangerGuidance.avoidPitchHigh);
+        sampling.getDynamicObject()->setProperty ("arranger_guidance", guidance);
+    }
     object->setProperty ("sampling", sampling);
     object->setProperty ("async_job", false);
     return payload;

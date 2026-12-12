@@ -263,6 +263,8 @@ class ModelService:
             density=str(sampling.get("density", "MED")),
             density_bias=float(sampling.get("density_bias", 0.0)),
             expression_depth=float(sampling.get("expression_depth", 1.0)),
+            temperature=float(sampling["temperature"]) if sampling.get("temperature") is not None else None,
+            arranger_guidance=sampling.get("arranger_guidance") if isinstance(sampling.get("arranger_guidance"), dict) else None,
         )
         if not variants:
             raise RuntimeError("ranked infill produced no variants")
