@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://midimaster.local/spec/midimaster_contract.schema.json",
+  "title": "Midi Master project contract",
+  "type": "object",
+  "required": [
+    "schema_version", "status", "notes", "model_spec", "token_ids", "roles",
+    "instruments", "gm_program_names", "extended_instruments",
+    "extended_to_gm_playback", "instrument_name_alias_patterns",
+    "image_ensemble_preset", "routing_policy"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "status": { "enum": ["baseline_snapshot", "python_runtime_ssot", "reviewed"] },
+    "notes": { "type": "array", "items": { "type": "string" } },
+    "model_spec": {
+      "type": "object",
+      "required": ["vocab_size", "sequence_length", "ticks_per_beat", "token_ids_sha256"],
+      "properties": {
+        "vocab_size": { "const": 852 },
+        "sequence_length": { "type": "integer", "minimum": 1 },
+        "ticks_per_beat": { "const": 24 },
+        "token_ids_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      },
+      "additionalProperties": true
+    },
+    "token_ids": {
+      "type": "object",
+      "minProperties": 852,
+      "maxProperties": 852,
+      "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 851 }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "integer", "minimum": 0, "maximum": 6 },
+          "name": { "enum": ["MELODY_LEAD", "COUNTER_ARP", "HARMONY_PAD", "ACCOMPANIMENT", "ENSEMBLE_INNER", "BASS", "DRUMS"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "instruments": {
+      "type": "array",
+      "minItems": 140,
+      "maxItems": 140,
+      "items": {
+        "type": "object",
+        "required": ["instrument_id", "name", "gm_program", "is_drum", "default_role", "allowed_roles", "pitch_range_midi"],
+        "properties": {
+          "instrument_id": { "type": "integer", "minimum": 0, "maximum": 139 },
+          "name": { "type": "string", "minLength": 1 },
+          "gm_program": { "type": "integer", "minimum": 0, "maximum": 127 },
+          "is_drum": { "type": "boolean" },
+          "default_role": { "enum": ["MELODY_LEAD", "COUNTER_ARP", "HARMONY_PAD", "ACCOMPANIMENT", "ENSEMBLE_INNER", "BASS", "DRUMS", null] },
+          "allowed_roles": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "name"],
+              "properties": {
+                "id": { "type": "integer", "minimum": 0, "maximum": 6 },
+                "name": { "enum": ["MELODY_LEAD", "COUNTER_ARP", "HARMONY_PAD", "ACCOMPANIMENT", "ENSEMBLE_INNER", "BASS", "DRUMS"] }
+              },
+              "additionalProperties": false
+            }
+          },
+          "pitch_range_midi": {
+            "type": "object",
+            "required": ["hard", "review_status"],
+            "properties": {
+              "hard": { "type": "array", "prefixItems": [{"type":"integer","minimum":0,"maximum":127},{"type":"integer","minimum":0,"maximum":127}], "minItems": 2, "maxItems": 2 },
+              "review_status": { "enum": ["provisional_legacy_mapping", "reviewed"] },
+              "sweet_spot": { "type": ["array", "null"], "prefixItems": [{"type":"integer","minimum":0,"maximum":127},{"type":"integer","minimum":0,"maximum":127}], "minItems": 2, "maxItems": 2 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "gm_program_names": { "type": "array", "minItems": 128, "maxItems": 128, "items": { "type": "string" } },
+    "extended_instruments": {
+      "type": "object",
+      "minProperties": 12,
+      "maxProperties": 12,
+      "patternProperties": { "^1(2[89]|3[0-9])$": { "type": "string" } },
+      "additionalProperties": false
+    },
+    "extended_to_gm_playback": {
+      "type": "object",
+      "minProperties": 12,
+      "maxProperties": 12,
+      "patternProperties": {
+        "^1(2[89]|3[0-9])$": {
+          "type": "object",
+          "required": ["gm_program", "is_drum"],
+          "properties": {
+            "gm_program": { "type": "integer", "minimum": 0, "maximum": 127 },
+            "is_drum": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "instrument_name_alias_patterns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["pattern", "target_instrument_id", "flags"],
+        "properties": {
+          "pattern": { "type": "string", "minLength": 1 },
+          "target_instrument_id": { "type": "integer", "minimum": 0, "maximum": 139 },
+          "flags": { "enum": ["IGNORECASE", ""] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "image_ensemble_preset": {
+      "type": "array",
+      "minItems": 13,
+      "maxItems": 13,
+      "items": {
+        "type": "object",
+        "required": ["label", "inst_id", "role", "gm_program", "is_drum"],
+        "properties": {
+          "label": { "type": "string" },
+          "inst_id": { "type": "integer", "minimum": 0, "maximum": 139 },
+          "role": { "enum": ["MELODY_LEAD", "COUNTER_ARP", "HARMONY_PAD", "ACCOMPANIMENT", "ENSEMBLE_INNER", "BASS", "DRUMS"] },
+          "gm_program": { "type": "integer", "minimum": 0, "maximum": 127 },
+          "is_drum": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "routing_policy": {
+      "type": "object",
+      "required": ["midi_channels", "drum_channel_1_based", "drum_channel_status", "channel_assignment"],
+      "properties": {
+        "midi_channels": { "const": 16 },
+        "drum_channel_1_based": { "const": 10 },
+        "drum_channel_status": { "enum": ["target_policy", "reviewed"] },
+        "channel_assignment": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

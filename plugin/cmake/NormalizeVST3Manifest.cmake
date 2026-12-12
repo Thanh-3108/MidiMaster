@@ -1,0 +1,30 @@
+foreach(bundle IN ITEMS "${MIDIMASTER_VST3_BUNDLE}" "${MIDIMASTER_VST3_USER_COPY}")
+    if(bundle STREQUAL "")
+        continue()
+    endif()
+    set(manifest "${bundle}/Contents/Resources/moduleinfo.json")
+    if(EXISTS "${manifest}")
+        file(READ "${manifest}" prefix LIMIT 3 HEX)
+        if(prefix STREQUAL "efbbbf")
+            file(READ "${manifest}" contents OFFSET 3)
+        else()
+            file(READ "${manifest}" contents)
+        endif()
+        string(REGEX REPLACE ",[ \t\r\n]*}" "}" contents "${contents}")
+        string(REGEX REPLACE ",[ \t\r\n]*]" "]" contents "${contents}")
+        file(WRITE "${manifest}" "${contents}")
+    endif()
+
+    # Ship the full GM audition bank with the installed plugin so the Standalone
+    # and VST3 builds sound like the intended instruments, not a single piano.
+    if(EXISTS "${bundle}" AND EXISTS "${MIDIMASTER_GM_SF2}")
+        file(MAKE_DIRECTORY "${bundle}/Contents/Resources")
+        execute_process(COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+            "${MIDIMASTER_GM_SF2}" "${bundle}/Contents/Resources/GeneralUser-GS.sf2")
+    endif()
+    if(EXISTS "${bundle}" AND EXISTS "${MIDIMASTER_GM_LICENSE}")
+        file(MAKE_DIRECTORY "${bundle}/Contents/Resources")
+        execute_process(COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+            "${MIDIMASTER_GM_LICENSE}" "${bundle}/Contents/Resources/GeneralUser-GS-LICENSE.txt")
+    endif()
+endforeach()

@@ -1,0 +1,63 @@
+{
+  "checkpoint": "D:\\MidiMaster_Data\\checkpoints\\medium_folk_bolero\\best",
+  "seed": 20261220,
+  "target_slot": 0,
+  "bars_1_based": [
+    2,
+    3
+  ],
+  "automatic_confidence_gate": 0.35,
+  "manual_progression": [
+    "C#m",
+    "F#m"
+  ],
+  "runs": [
+    {
+      "variant": "A_confidence_auto",
+      "manual_chords": null,
+      "chords_used": [
+        "CHORD_NONE",
+        "CHORD_NONE"
+      ],
+      "generated_notes": 11,
+      "elapsed_ms": 3927.4,
+      "full_arrangement": "midi\\confidence_vs_manual\\A_confidence_auto\\full_arrangement.mid",
+      "infill_only": "midi\\confidence_vs_manual\\A_confidence_auto\\infill_only.mid"
+    },
+    {
+      "variant": "B_manual_Csharpmin_Fsharpmin",
+      "manual_chords": [
+        "C#m",
+        "F#m"
+      ],
+      "chords_used": [
+        "CHORD_Cs_min",
+        "CHORD_Fs_min"
+      ],
+      "generated_notes": 8,
+      "elapsed_ms": 3043.0,
+      "full_arrangement": "midi\\confidence_vs_manual\\B_manual_Csharpmin_Fsharpmin\\full_arrangement.mid",
+      "infill_only": "midi\\confidence_vs_manual\\B_manual_Csharpmin_Fsharpmin\\infill_only.mid"
+    }
+  ],
+  "target_slot_excluded_from_auto_chords": true,
+  "objective_metrics": {
+    "A_confidence_auto": {
+      "pitch_class_overlap": 0.5332,
+      "onset_f1_16th": 0.2143
+    },
+    "B_manual_Csharpmin_Fsharpmin": {
+      "pitch_class_overlap": 0.4837,
+      "onset_f1_16th": 0.16
+    }
+  },
+  "preservation_validation": {
+    "full_length_bars": [
+      168,
+      168
+    ],
+    "all_non_target_tracks_unchanged": true,
+    "target_outside_span_unchanged": true,
+    "errors": []
+  }
+}

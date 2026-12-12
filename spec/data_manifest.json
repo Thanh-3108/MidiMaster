@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-12",
+  "sources": [
+    {
+      "id": "pop909_cl",
+      "path": "D:/MidiMaster_Data/raw/pop909_cl",
+      "usage": ["pretrain", "folk_finetune_mix"],
+      "license": "academic_research_dataset",
+      "commercial_ok": "unknown"
+    },
+    {
+      "id": "chinese_folk",
+      "path": "D:/MidiMaster_Data/raw/chinese_folk",
+      "usage": ["pretrain", "folk_finetune_pentatonic"],
+      "license": "academic_research_dataset",
+      "commercial_ok": "unknown"
+    },
+    {
+      "id": "midicaps",
+      "path": "D:/MidiMaster_Data/raw/midicaps",
+      "usage": ["pretrain"],
+      "license": "academic_research_dataset",
+      "commercial_ok": "unknown"
+    },
+    {
+      "id": "ibiblio_vietnam_midi",
+      "path": "D:/MidiMaster_Data/raw/vietnam_folk",
+      "file_count": 44,
+      "usage": ["folk_finetune"],
+      "license": "legacy_community_archive_copyrighted_compositions",
+      "commercial_ok": false
+    },
+    {
+      "id": "neuralnote_bolero",
+      "path": "D:/MidiMaster_Data/folk_finetune/bolero_neuralnote",
+      "raw_backup_path": "D:/MidiMaster_Data/folk_finetune/backup_NeuralNoteData_raw",
+      "file_count": 12,
+      "usage": ["folk_finetune", "research_eval"],
+      "license": "transcribed_from_copyrighted_recordings",
+      "commercial_ok": false
+    }
+  ]
+}

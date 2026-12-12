@@ -1,0 +1,31 @@
+# Local environments and caches
+.venv/
+**/__pycache__/
+.pytest_cache/
+**/.pytest_cache/
+pytest-of-*/
+*.py[cod]
+
+# Local builds and IDE state
+build-vst/
+build/
+cmake-build-*/
+.vs/
+.idea/
+
+# Training data, checkpoints, and model exports
+best-*/
+best-*.zip
+checkpoints/
+outputs/
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.gguf
+
+# Local credentials and logs
+.env
+.env.*
+!.env.example
+*.log

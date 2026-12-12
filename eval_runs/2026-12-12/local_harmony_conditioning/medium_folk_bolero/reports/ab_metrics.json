@@ -1,0 +1,1784 @@
+{
+  "checkpoint": "D:\\MidiMaster_Data\\checkpoints\\medium_folk_bolero\\best",
+  "seed_base": 20261212,
+  "bars": [
+    2,
+    3
+  ],
+  "window_bars": 4,
+  "records": [
+    {
+      "file": "bolero_chelinh_cannhamautim_medium.mid",
+      "target_track": "Acoustic Guitar",
+      "inst_id": 24,
+      "gt_notes": 13,
+      "variants": {
+        "bias0": {
+          "bias": 0.0,
+          "seconds": 2.38,
+          "generated_notes": 6,
+          "metrics": {
+            "note_count": 6.0,
+            "gt_note_count": 13.0,
+            "pitch_class_overlap": 0.7568,
+            "density_ratio": 0.4615,
+            "onset_f1_16th": 0.5263,
+            "ngram_rep3": 0.0,
+            "ngram_rep4": 0.0,
+            "unique_pitch_classes": 3.0,
+            "context_pitch_class_overlap": 1.0
+          },
+          "chords": [
+            "CHORD_G_min",
+            "CHORD_As_maj7"
+          ],
+          "pitch_events": [
+            [
+              7600,
+              58,
+              720
+            ],
+            [
+              8320,
+              62,
+              720
+            ],
+            [
+              9080,
+              67,
+              720
+            ],
+            [
+              9880,
+              74,
+              720
+            ],
+            [
+              10640,
+              67,
+              720
+            ],
+            [
+              11400,
+              55,
+              120
+            ]
+          ]
+        },
+        "bias1_25": {
+          "bias": 1.25,
+          "seconds": 2.32,
+          "generated_notes": 6,
+          "metrics": {
+            "note_count": 6.0,
+            "gt_note_count": 13.0,
+            "pitch_class_overlap": 0.7568,
+            "density_ratio": 0.4615,
+            "onset_f1_16th": 0.5263,
+            "ngram_rep3": 0.0,
+            "ngram_rep4": 0.0,
+            "unique_pitch_classes": 3.0,
+            "context_pitch_class_overlap": 1.0
+          },
+          "chords": [
+            "CHORD_G_min",
+            "CHORD_As_maj7"
+          ],
+          "pitch_events": [
+            [
+              7600,
+              58,
+              720
+            ],
+            [
+              8320,
+              62,
+              720
+            ],
+            [
+              9080,
+              67,
+              720
+            ],
+            [
+              9880,
+              74,
+              720
+            ],
+            [
+              10640,
+              67,
+              720
+            ],
+            [
+              11400,
+              55,
+              120
+            ]
+          ]
+        }
+      },
+      "identical_output": true,
+      "midi_files": {
+        "bias0": "../midi/A_bias0/bolero_chelinh_cannhamautim_medium.mid",
+        "bias1_25": "../midi/B_bias1_25/bolero_chelinh_cannhamautim_medium.mid",
+        "bias0_crop": "../midi/crop_4bars/A_bias0/bolero_chelinh_cannhamautim_medium.mid",
+        "bias0_full": "../midi/full_arrangement/A_bias0/bolero_chelinh_cannhamautim_medium.mid",
+        "bias0_infill_only": "../midi/infill_only/A_bias0/bolero_chelinh_cannhamautim_medium.mid",
+        "bias1_25_crop": "../midi/crop_4bars/B_bias1_25/bolero_chelinh_cannhamautim_medium.mid",
+        "bias1_25_full": "../midi/full_arrangement/B_bias1_25/bolero_chelinh_cannhamautim_medium.mid",
+        "bias1_25_infill_only": "../midi/infill_only/B_bias1_25/bolero_chelinh_cannhamautim_medium.mid"
+      },
+      "generated_infill_note_count": {
+        "bias0": 6,
+        "bias1_25": 6
+      }
+    },
+    {
+      "file": "bolero_chuyentauhoanghon_medium.mid",
+      "target_track": "Acoustic Guitar",
+      "inst_id": 24,
+      "gt_notes": 17,
+      "variants": {
+        "bias0": {
+          "bias": 0.0,
+          "seconds": 3.98,
+          "generated_notes": 12,
+          "metrics": {
+            "note_count": 12.0,
+            "gt_note_count": 17.0,
+            "pitch_class_overlap": 0.6938,
+            "density_ratio": 0.7059,
+            "onset_f1_16th": 0.069,
+            "ngram_rep3": 0.0,
+            "ngram_rep4": 0.0,
+            "unique_pitch_classes": 8.0,
+            "context_pitch_class_overlap": 0.75
+          },
+          "chords": [
+            "CHORD_Cs_sus",
+            "CHORD_Cs_sus"
+          ],
+          "pitch_events": [
+            [
+              4000,
+              61,
+              720
+            ],
+            [
+              4720,
+              64,
+              360
+            ],
+            [
+              5080,
+              66,
+              720
+            ],
+            [
+              5840,
+              68,
+              720
+            ],
+            [
+              6560,
+              70,
+              720
+            ],
+            [
+              7320,
+              63,
+              360
+            ],
+            [
+              7680,
+              71,
+              360
+            ],
+            [
+              8080,
+              66,
+              360
+            ],
+            [
+              8440,
+              73,
+              720
+            ],
+            [
+              9200,
+              72,
+              720
+            ],
+            [
+              9920,
+              66,
+              720
+            ],
+            [
+              10640,
+              68,
+              880
+            ]
+          ]
+        },
+        "bias1_25": {
+          "bias": 1.25,
+          "seconds": 4.02,
+          "generated_notes": 12,
+          "metrics": {
+            "note_count": 12.0,
+            "gt_note_count": 17.0,
+            "pitch_class_overlap": 0.6419,
+            "density_ratio": 0.7059,
+            "onset_f1_16th": 0.2069,
+            "ngram_rep3": 0.0,
+            "ngram_rep4": 0.0,
+            "unique_pitch_classes": 5.0,
+            "context_pitch_class_overlap": 0.8
+          },
+          "chords": [
+            "CHORD_Cs_sus",
+            "CHORD_Cs_sus"
+          ],
+          "pitch_events": [
+            [
+              4000,
+              61,
+              720
+            ],
+            [
+              4720,
+              64,
+              360
+            ],
+            [
+              5080,
+              66,
+              720
+            ],
+            [
+              5840,
+              68,
+              720
+            ],
+            [
+              6560,
+              70,
+              720
+            ],
+            [
+              7320,
+              49,
+              720
+            ],
+            [
+              8080,
+              56,
+              360
+            ],
+            [
+              8440,
+              61,
+              360
+            ],
+            [
+              8800,
+              64,
+              720
+            ],
+            [
+              9560,
+              68,
+              720
+            ],
+            [
+              10280,
+              66,
+              720
+            ],
+            [
+              11000,
+              68,
+              520
+            ]
+          ]
+        }
+      },
+      "identical_output": false,
+      "midi_files": {
+        "bias0": "../midi/A_bias0/bolero_chuyentauhoanghon_medium.mid",
+        "bias1_25": "../midi/B_bias1_25/bolero_chuyentauhoanghon_medium.mid",
+        "bias0_crop": "../midi/crop_4bars/A_bias0/bolero_chuyentauhoanghon_medium.mid",
+        "bias0_full": "../midi/full_arrangement/A_bias0/bolero_chuyentauhoanghon_medium.mid",
+        "bias0_infill_only": "../midi/infill_only/A_bias0/bolero_chuyentauhoanghon_medium.mid",
+        "bias1_25_crop": "../midi/crop_4bars/B_bias1_25/bolero_chuyentauhoanghon_medium.mid",
+        "bias1_25_full": "../midi/full_arrangement/B_bias1_25/bolero_chuyentauhoanghon_medium.mid",
+        "bias1_25_infill_only": "../midi/infill_only/B_bias1_25/bolero_chuyentauhoanghon_medium.mid"
+      },
+      "generated_infill_note_count": {
+        "bias0": 12,
+        "bias1_25": 12
+      },
+      "diagnostic": {
+        "active_window_tracks": [
+          "Acoustic Guitar",
+          "Bass",
+          "Drums"
+        ],
+        "masked_target": "Acoustic Guitar",
+        "bar_chords": [
+          "CHORD_Cs_sus",
+          "CHORD_Cs_sus"
+        ],
+        "local_chords_by_beat": [
+          "NONE",
+          "NONE",
+          "NONE",
+          "NONE",
+          "NONE",
+          "NONE",
+          "NONE",
+          "NONE"
+        ],
+        "generated_infill_notes": 12,
+        "interpretation": "Harmony context is insufficient after masking the target guitar; avoid treating the detected bar chords as reliable."
+      }
+    },
+    {
+      "file": "pop909_1_POP909_chord_annotated.mid",
+      "target_track": "piano",
+      "inst_id": 0,
+      "gt_notes": 42,
+      "variants": {
+        "bias0": {
+          "bias": 0.0,
+          "seconds": 9.34,
+          "generated_notes": 32,
+          "metrics": {
+            "note_count": 32.0,
+            "gt_note_count": 42.0,
+            "pitch_class_overlap": 0.825,
+            "density_ratio": 0.7619,
+            "onset_f1_16th": 0.7027,
+            "ngram_rep3": 0.0333,
+            "ngram_rep4": 0.0,
+            "unique_pitch_classes": 6.0,
+            "context_pitch_class_overlap": 1.0
+          },
+          "chords": [
+            "CHORD_E_maj7",
+            "CHORD_Ds_min7"
+          ],
+          "pitch_events": [
+            [
+              1920,
+              47,
+              800
+            ],
+            [
+              2040,
+              54,
+              160
+            ],
+            [
+              2160,
+              59,
+              100
+            ],
+            [
+              2280,
+              54,
+              360
+            ],
+            [
+              2400,
+              59,
+              320
+            ],
+            [
+              2520,
+              63,
+              120
+            ],
+            [
+              2640,
+              66,
+              80
+            ],
+            [
+              2760,
+              73,
+              80
+            ],
+            [
+              2880,
+              47,
+              720
+            ],
+            [
+              3000,
+              54,
+              480
+            ],
+            [
+              3120,
+              59,
+              280
+            ],
+            [
+              3240,
+              61,
+              120
+            ],
+            [
+              3360,
+              63,
+              120
+            ],
+            [
+              3480,
+              66,
+              80
+            ],
+            [
+              3600,
+              68,
+              100
+            ],
+            [
+              3720,
+              61,
+              120
+            ],
+            [
+              3840,
+              44,
+              720
+            ],
+            [
+              3960,
+              51,
+              400
+            ],
+            [
+              4080,
+              56,
+              280
+            ],
+            [
+              4200,
+              59,
+              480
+            ],
+            [
+              4320,
+              63,
+              120
+            ],
+            [
+              4440,
+              68,
+              120
+            ],
+            [
+              4560,
+              71,
+              80
+            ],
+            [
+              4680,
+              73,
+              80
+            ],
+            [
+              4800,
+              40,
+              600
+            ],
+            [
+              4920,
+              47,
+              480
+            ],
+            [
+              5040,
+              52,
+              280
+            ],
+            [
+              5160,
+              59,
+              160
+            ],
+            [
+              5280,
+              63,
+              200
+            ],
+            [
+              5400,
+              66,
+              120
+            ],
+            [
+              5520,
+              68,
+              100
+            ],
+            [
+              5640,
+              61,
+              120
+            ]
+          ]
+        },
+        "bias1_25": {
+          "bias": 1.25,
+          "seconds": 9.36,
+          "generated_notes": 32,
+          "metrics": {
+            "note_count": 32.0,
+            "gt_note_count": 42.0,
+            "pitch_class_overlap": 0.7272,
+            "density_ratio": 0.7619,
+            "onset_f1_16th": 0.7027,
+            "ngram_rep3": 0.0667,
+            "ngram_rep4": 0.0345,
+            "unique_pitch_classes": 7.0,
+            "context_pitch_class_overlap": 1.0
+          },
+          "chords": [
+            "CHORD_E_maj7",
+            "CHORD_Ds_min7"
+          ],
+          "pitch_events": [
+            [
+              1920,
+              47,
+              800
+            ],
+            [
+              2040,
+              54,
+              160
+            ],
+            [
+              2160,
+              59,
+              100
+            ],
+            [
+              2280,
+              59,
+              360
+            ],
+            [
+              2400,
+              63,
+              320
+            ],
+            [
+              2520,
+              54,
+              160
+            ],
+            [
+              2640,
+              59,
+              200
+            ],
+            [
+              2760,
+              63,
+              80
+            ],
+            [
+              2880,
+              47,
+              720
+            ],
+            [
+              3000,
+              54,
+              120
+            ],
+            [
+              3120,
+              59,
+              80
+            ],
+            [
+              3240,
+              59,
+              120
+            ],
+            [
+              3360,
+              61,
+              120
+            ],
+            [
+              3480,
+              54,
+              80
+            ],
+            [
+              3600,
+              59,
+              100
+            ],
+            [
+              3720,
+              61,
+              80
+            ],
+            [
+              3840,
+              44,
+              720
+            ],
+            [
+              3960,
+              51,
+              160
+            ],
+            [
+              4080,
+              56,
+              100
+            ],
+            [
+              4200,
+              51,
+              80
+            ],
+            [
+              4320,
+              56,
+              120
+            ],
+            [
+              4440,
+              51,
+              120
+            ],
+            [
+              4560,
+              56,
+              80
+            ],
+            [
+              4680,
+              58,
+              80
+            ],
+            [
+              4800,
+              40,
+              600
+            ],
+            [
+              4920,
+              47,
+              480
+            ],
+            [
+              5040,
+              52,
+              280
+            ],
+            [
+              5160,
+              59,
+              160
+            ],
+            [
+              5280,
+              63,
+              200
+            ],
+            [
+              5400,
+              52,
+              120
+            ],
+            [
+              5520,
+              59,
+              240
+            ],
+            [
+              5640,
+              54,
+              120
+            ]
+          ]
+        }
+      },
+      "identical_output": false,
+      "midi_files": {
+        "bias0": "../midi/A_bias0/pop909_1_POP909_chord_annotated.mid",
+        "bias1_25": "../midi/B_bias1_25/pop909_1_POP909_chord_annotated.mid",
+        "bias0_crop": "../midi/crop_4bars/A_bias0/pop909_1_POP909_chord_annotated.mid",
+        "bias0_full": "../midi/full_arrangement/A_bias0/pop909_1_POP909_chord_annotated.mid",
+        "bias0_infill_only": "../midi/infill_only/A_bias0/pop909_1_POP909_chord_annotated.mid",
+        "bias1_25_crop": "../midi/crop_4bars/B_bias1_25/pop909_1_POP909_chord_annotated.mid",
+        "bias1_25_full": "../midi/full_arrangement/B_bias1_25/pop909_1_POP909_chord_annotated.mid",
+        "bias1_25_infill_only": "../midi/infill_only/B_bias1_25/pop909_1_POP909_chord_annotated.mid"
+      },
+      "generated_infill_note_count": {
+        "bias0": 32,
+        "bias1_25": 32
+      }
+    },
+    {
+      "file": "pop909_2_POP909_chord_annotated.mid",
+      "target_track": "piano",
+      "inst_id": 0,
+      "gt_notes": 38,
+      "variants": {
+        "bias0": {
+          "bias": 0.0,
+          "seconds": 7.06,
+          "generated_notes": 24,
+          "metrics": {
+            "note_count": 24.0,
+            "gt_note_count": 38.0,
+            "pitch_class_overlap": 0.6768,
+            "density_ratio": 0.6316,
+            "onset_f1_16th": 0.4516,
+            "ngram_rep3": 0.0,
+            "ngram_rep4": 0.0,
+            "unique_pitch_classes": 7.0,
+            "context_pitch_class_overlap": 0.8571
+          },
+          "chords": [
+            "CHORD_As_min",
+            "CHORD_C_min7"
+          ],
+          "pitch_events": [
+            [
+              1920,
+              41,
+              1440
+            ],
+            [
+              2040,
+              48,
+              1440
+            ],
+            [
+              2160,
+              53,
+              280
+            ],
+            [
+              2280,
+              60,
+              480
+            ],
+            [
+              2520,
+              53,
+              360
+            ],
+            [
+              2640,
+              55,
+              200
+            ],
+            [
+              2760,
+              57,
+              440
+            ],
+            [
+              3000,
+              53,
+              160
+            ],
+            [
+              3120,
+              60,
+              720
+            ],
+            [
+              3240,
+              53,
+              360
+            ],
+            [
+              3360,
+              65,
+              480
+            ],
+            [
+              3600,
+              57,
+              200
+            ],
+            [
+              3840,
+              46,
+              1440
+            ],
+            [
+              3960,
+              53,
+              280
+            ],
+            [
+              4080,
+              58,
+              400
+            ],
+            [
+              4200,
+              63,
+              1440
+            ],
+            [
+              4440,
+              53,
+              280
+            ],
+            [
+              4560,
+              61,
+              720
+            ],
+            [
+              4800,
+              53,
+              240
+            ],
+            [
+              4920,
+              58,
+              360
+            ],
+            [
+              5040,
+              53,
+              240
+            ],
+            [
+              5280,
+              65,
+              480
+            ],
+            [
+              5400,
+              53,
+              120
+            ],
+            [
+              5520,
+              61,
+              240
+            ]
+          ]
+        },
+        "bias1_25": {
+          "bias": 1.25,
+          "seconds": 7.85,
+          "generated_notes": 26,
+          "metrics": {
+            "note_count": 26.0,
+            "gt_note_count": 38.0,
+            "pitch_class_overlap": 0.6154,
+            "density_ratio": 0.6842,
+            "onset_f1_16th": 0.4688,
+            "ngram_rep3": 0.0,
+            "ngram_rep4": 0.0,
+            "unique_pitch_classes": 6.0,
+            "context_pitch_class_overlap": 1.0
+          },
+          "chords": [
+            "CHORD_As_min",
+            "CHORD_C_min7"
+          ],
+          "pitch_events": [
+            [
+              1920,
+              41,
+              1440
+            ],
+            [
+              2040,
+              48,
+              1440
+            ],
+            [
+              2160,
+              53,
+              280
+            ],
+            [
+              2280,
+              60,
+              480
+            ],
+            [
+              2520,
+              53,
+              360
+            ],
+            [
+              2640,
+              65,
+              600
+            ],
+            [
+              2880,
+              53,
+              440
+            ],
+            [
+              3000,
+              56,
+              160
+            ],
+            [
+              3120,
+              60,
+              240
+            ],
+            [
+              3240,
+              65,
+              360
+            ],
+            [
+              3360,
+              53,
+              180
+            ],
+            [
+              3600,
+              65,
+              200
+            ],
+            [
+              3840,
+              46,
+              1440
+            ],
+            [
+              3960,
+              53,
+              280
+            ],
+            [
+              4080,
+              58,
+              400
+            ],
+            [
+              4200,
+              63,
+              200
+            ],
+            [
+              4440,
+              53,
+              280
+            ],
+            [
+              4560,
+              61,
+              720
+            ],
+            [
+              4800,
+              53,
+              240
+            ],
+            [
+              4920,
+              58,
+              360
+            ],
+            [
+              5040,
+              61,
+              240
+            ],
+            [
+              5160,
+              65,
+              280
+            ],
+            [
+              5280,
+              53,
+              120
+            ],
+            [
+              5400,
+              58,
+              160
+            ],
+            [
+              5520,
+              61,
+              180
+            ],
+            [
+              5640,
+              65,
+              60
+            ]
+          ]
+        }
+      },
+      "identical_output": false,
+      "midi_files": {
+        "bias0": "../midi/A_bias0/pop909_2_POP909_chord_annotated.mid",
+        "bias1_25": "../midi/B_bias1_25/pop909_2_POP909_chord_annotated.mid",
+        "bias0_crop": "../midi/crop_4bars/A_bias0/pop909_2_POP909_chord_annotated.mid",
+        "bias0_full": "../midi/full_arrangement/A_bias0/pop909_2_POP909_chord_annotated.mid",
+        "bias0_infill_only": "../midi/infill_only/A_bias0/pop909_2_POP909_chord_annotated.mid",
+        "bias1_25_crop": "../midi/crop_4bars/B_bias1_25/pop909_2_POP909_chord_annotated.mid",
+        "bias1_25_full": "../midi/full_arrangement/B_bias1_25/pop909_2_POP909_chord_annotated.mid",
+        "bias1_25_infill_only": "../midi/infill_only/B_bias1_25/pop909_2_POP909_chord_annotated.mid"
+      },
+      "generated_infill_note_count": {
+        "bias0": 24,
+        "bias1_25": 26
+      }
+    },
+    {
+      "file": "pop909_3_POP909_chord_annotated.mid",
+      "target_track": "piano",
+      "inst_id": 0,
+      "gt_notes": 48,
+      "variants": {
+        "bias0": {
+          "bias": 0.0,
+          "seconds": 9.78,
+          "generated_notes": 32,
+          "metrics": {
+            "note_count": 32.0,
+            "gt_note_count": 48.0,
+            "pitch_class_overlap": 0.8993,
+            "density_ratio": 0.6667,
+            "onset_f1_16th": 0.625,
+            "ngram_rep3": 0.0,
+            "ngram_rep4": 0.0,
+            "unique_pitch_classes": 6.0,
+            "context_pitch_class_overlap": 1.0
+          },
+          "chords": [
+            "CHORD_Cs_maj7",
+            "CHORD_Cs_maj7"
+          ],
+          "pitch_events": [
+            [
+              1920,
+              46,
+              640
+            ],
+            [
+              2040,
+              53,
+              560
+            ],
+            [
+              2160,
+              58,
+              120
+            ],
+            [
+              2280,
+              61,
+              120
+            ],
+            [
+              2400,
+              65,
+              240
+            ],
+            [
+              2520,
+              58,
+              100
+            ],
+            [
+              2640,
+              61,
+              240
+            ],
+            [
+              2760,
+              65,
+              100
+            ],
+            [
+              2880,
+              41,
+              640
+            ],
+            [
+              3000,
+              48,
+              480
+            ],
+            [
+              3120,
+              56,
+              200
+            ],
+            [
+              3240,
+              60,
+              180
+            ],
+            [
+              3360,
+              65,
+              120
+            ],
+            [
+              3480,
+              56,
+              120
+            ],
+            [
+              3600,
+              60,
+              200
+            ],
+            [
+              3720,
+              65,
+              120
+            ],
+            [
+              3840,
+              42,
+              640
+            ],
+            [
+              3960,
+              49,
+              560
+            ],
+            [
+              4080,
+              54,
+              120
+            ],
+            [
+              4200,
+              58,
+              120
+            ],
+            [
+              4320,
+              61,
+              280
+            ],
+            [
+              4440,
+              58,
+              100
+            ],
+            [
+              4560,
+              66,
+              240
+            ],
+            [
+              4680,
+              61,
+              80
+            ],
+            [
+              4800,
+              41,
+              640
+            ],
+            [
+              4920,
+              48,
+              560
+            ],
+            [
+              5040,
+              53,
+              280
+            ],
+            [
+              5160,
+              56,
+              180
+            ],
+            [
+              5280,
+              60,
+              160
+            ],
+            [
+              5400,
+              53,
+              200
+            ],
+            [
+              5520,
+              56,
+              100
+            ],
+            [
+              5640,
+              60,
+              120
+            ]
+          ]
+        },
+        "bias1_25": {
+          "bias": 1.25,
+          "seconds": 9.71,
+          "generated_notes": 32,
+          "metrics": {
+            "note_count": 32.0,
+            "gt_note_count": 48.0,
+            "pitch_class_overlap": 0.8993,
+            "density_ratio": 0.6667,
+            "onset_f1_16th": 0.625,
+            "ngram_rep3": 0.0,
+            "ngram_rep4": 0.0,
+            "unique_pitch_classes": 6.0,
+            "context_pitch_class_overlap": 1.0
+          },
+          "chords": [
+            "CHORD_Cs_maj7",
+            "CHORD_Cs_maj7"
+          ],
+          "pitch_events": [
+            [
+              1920,
+              46,
+              640
+            ],
+            [
+              2040,
+              53,
+              560
+            ],
+            [
+              2160,
+              58,
+              120
+            ],
+            [
+              2280,
+              61,
+              120
+            ],
+            [
+              2400,
+              65,
+              240
+            ],
+            [
+              2520,
+              58,
+              100
+            ],
+            [
+              2640,
+              61,
+              240
+            ],
+            [
+              2760,
+              65,
+              100
+            ],
+            [
+              2880,
+              41,
+              640
+            ],
+            [
+              3000,
+              48,
+              480
+            ],
+            [
+              3120,
+              56,
+              200
+            ],
+            [
+              3240,
+              60,
+              180
+            ],
+            [
+              3360,
+              65,
+              120
+            ],
+            [
+              3480,
+              56,
+              120
+            ],
+            [
+              3600,
+              60,
+              200
+            ],
+            [
+              3720,
+              65,
+              120
+            ],
+            [
+              3840,
+              42,
+              640
+            ],
+            [
+              3960,
+              49,
+              560
+            ],
+            [
+              4080,
+              54,
+              120
+            ],
+            [
+              4200,
+              58,
+              120
+            ],
+            [
+              4320,
+              61,
+              280
+            ],
+            [
+              4440,
+              58,
+              100
+            ],
+            [
+              4560,
+              66,
+              240
+            ],
+            [
+              4680,
+              61,
+              80
+            ],
+            [
+              4800,
+              41,
+              640
+            ],
+            [
+              4920,
+              48,
+              560
+            ],
+            [
+              5040,
+              53,
+              280
+            ],
+            [
+              5160,
+              56,
+              180
+            ],
+            [
+              5280,
+              60,
+              160
+            ],
+            [
+              5400,
+              53,
+              200
+            ],
+            [
+              5520,
+              56,
+              100
+            ],
+            [
+              5640,
+              60,
+              120
+            ]
+          ]
+        }
+      },
+      "identical_output": true,
+      "midi_files": {
+        "bias0": "../midi/A_bias0/pop909_3_POP909_chord_annotated.mid",
+        "bias1_25": "../midi/B_bias1_25/pop909_3_POP909_chord_annotated.mid",
+        "bias0_crop": "../midi/crop_4bars/A_bias0/pop909_3_POP909_chord_annotated.mid",
+        "bias0_full": "../midi/full_arrangement/A_bias0/pop909_3_POP909_chord_annotated.mid",
+        "bias0_infill_only": "../midi/infill_only/A_bias0/pop909_3_POP909_chord_annotated.mid",
+        "bias1_25_crop": "../midi/crop_4bars/B_bias1_25/pop909_3_POP909_chord_annotated.mid",
+        "bias1_25_full": "../midi/full_arrangement/B_bias1_25/pop909_3_POP909_chord_annotated.mid",
+        "bias1_25_infill_only": "../midi/infill_only/B_bias1_25/pop909_3_POP909_chord_annotated.mid"
+      },
+      "generated_infill_note_count": {
+        "bias0": 32,
+        "bias1_25": 32
+      }
+    },
+    {
+      "file": "pop909_4_POP909_chord_annotated.mid",
+      "target_track": "piano",
+      "inst_id": 0,
+      "gt_notes": 35,
+      "variants": {
+        "bias0": {
+          "bias": 0.0,
+          "seconds": 5.28,
+          "generated_notes": 16,
+          "metrics": {
+            "note_count": 16.0,
+            "gt_note_count": 35.0,
+            "pitch_class_overlap": 0.7829,
+            "density_ratio": 0.4571,
+            "onset_f1_16th": 0.5098,
+            "ngram_rep3": 0.0,
+            "ngram_rep4": 0.0,
+            "unique_pitch_classes": 6.0,
+            "context_pitch_class_overlap": 1.0
+          },
+          "chords": [
+            "CHORD_A_7",
+            "CHORD_Fs_maj"
+          ],
+          "pitch_events": [
+            [
+              2880,
+              50,
+              840
+            ],
+            [
+              3000,
+              57,
+              800
+            ],
+            [
+              3120,
+              62,
+              160
+            ],
+            [
+              3240,
+              64,
+              240
+            ],
+            [
+              3480,
+              66,
+              400
+            ],
+            [
+              3600,
+              69,
+              80
+            ],
+            [
+              3700,
+              81,
+              80
+            ],
+            [
+              3820,
+              79,
+              200
+            ],
+            [
+              4800,
+              49,
+              840
+            ],
+            [
+              4920,
+              61,
+              800
+            ],
+            [
+              5040,
+              64,
+              160
+            ],
+            [
+              5160,
+              69,
+              240
+            ],
+            [
+              5400,
+              67,
+              360
+            ],
+            [
+              5520,
+              73,
+              80
+            ],
+            [
+              5620,
+              85,
+              80
+            ],
+            [
+              5740,
+              86,
+              20
+            ]
+          ]
+        },
+        "bias1_25": {
+          "bias": 1.25,
+          "seconds": 5.23,
+          "generated_notes": 16,
+          "metrics": {
+            "note_count": 16.0,
+            "gt_note_count": 35.0,
+            "pitch_class_overlap": 0.8139,
+            "density_ratio": 0.4571,
+            "onset_f1_16th": 0.5098,
+            "ngram_rep3": 0.0,
+            "ngram_rep4": 0.0,
+            "unique_pitch_classes": 6.0,
+            "context_pitch_class_overlap": 1.0
+          },
+          "chords": [
+            "CHORD_A_7",
+            "CHORD_Fs_maj"
+          ],
+          "pitch_events": [
+            [
+              2880,
+              50,
+              840
+            ],
+            [
+              3000,
+              57,
+              800
+            ],
+            [
+              3120,
+              62,
+              160
+            ],
+            [
+              3240,
+              64,
+              240
+            ],
+            [
+              3480,
+              66,
+              400
+            ],
+            [
+              3600,
+              69,
+              80
+            ],
+            [
+              3700,
+              81,
+              80
+            ],
+            [
+              3820,
+              79,
+              200
+            ],
+            [
+              4800,
+              49,
+              840
+            ],
+            [
+              4920,
+              61,
+              800
+            ],
+            [
+              5040,
+              66,
+              160
+            ],
+            [
+              5160,
+              69,
+              240
+            ],
+            [
+              5400,
+              66,
+              360
+            ],
+            [
+              5520,
+              73,
+              80
+            ],
+            [
+              5620,
+              81,
+              80
+            ],
+            [
+              5740,
+              79,
+              20
+            ]
+          ]
+        }
+      },
+      "identical_output": false,
+      "midi_files": {
+        "bias0": "../midi/A_bias0/pop909_4_POP909_chord_annotated.mid",
+        "bias1_25": "../midi/B_bias1_25/pop909_4_POP909_chord_annotated.mid",
+        "bias0_crop": "../midi/crop_4bars/A_bias0/pop909_4_POP909_chord_annotated.mid",
+        "bias0_full": "../midi/full_arrangement/A_bias0/pop909_4_POP909_chord_annotated.mid",
+        "bias0_infill_only": "../midi/infill_only/A_bias0/pop909_4_POP909_chord_annotated.mid",
+        "bias1_25_crop": "../midi/crop_4bars/B_bias1_25/pop909_4_POP909_chord_annotated.mid",
+        "bias1_25_full": "../midi/full_arrangement/B_bias1_25/pop909_4_POP909_chord_annotated.mid",
+        "bias1_25_infill_only": "../midi/infill_only/B_bias1_25/pop909_4_POP909_chord_annotated.mid"
+      },
+      "generated_infill_note_count": {
+        "bias0": 16,
+        "bias1_25": 16
+      }
+    },
+    {
+      "file": "user_untitled_active8.mid",
+      "target_track": "Guzheng",
+      "inst_id": 130,
+      "gt_notes": 13,
+      "variants": {
+        "bias0": {
+          "bias": 0.0,
+          "seconds": 2.21,
+          "generated_notes": 5,
+          "metrics": {
+            "note_count": 5.0,
+            "gt_note_count": 13.0,
+            "pitch_class_overlap": 0.4324,
+            "density_ratio": 0.3846,
+            "onset_f1_16th": 0.4444,
+            "ngram_rep3": 0.0,
+            "ngram_rep4": 0.0,
+            "unique_pitch_classes": 4.0,
+            "context_pitch_class_overlap": 1.0
+          },
+          "chords": [
+            "CHORD_E_min7",
+            "CHORD_E_min7"
+          ],
+          "pitch_events": [
+            [
+              2880,
+              71,
+              480
+            ],
+            [
+              3360,
+              79,
+              480
+            ],
+            [
+              3840,
+              79,
+              480
+            ],
+            [
+              4320,
+              78,
+              480
+            ],
+            [
+              4800,
+              76,
+              960
+            ]
+          ]
+        },
+        "bias1_25": {
+          "bias": 1.25,
+          "seconds": 2.4,
+          "generated_notes": 5,
+          "metrics": {
+            "note_count": 5.0,
+            "gt_note_count": 13.0,
+            "pitch_class_overlap": 0.4324,
+            "density_ratio": 0.3846,
+            "onset_f1_16th": 0.4444,
+            "ngram_rep3": 0.0,
+            "ngram_rep4": 0.0,
+            "unique_pitch_classes": 4.0,
+            "context_pitch_class_overlap": 1.0
+          },
+          "chords": [
+            "CHORD_E_min7",
+            "CHORD_E_min7"
+          ],
+          "pitch_events": [
+            [
+              2880,
+              71,
+              480
+            ],
+            [
+              3360,
+              79,
+              480
+            ],
+            [
+              3840,
+              79,
+              480
+            ],
+            [
+              4320,
+              78,
+              480
+            ],
+            [
+              4800,
+              76,
+              960
+            ]
+          ]
+        }
+      },
+      "identical_output": true,
+      "midi_files": {
+        "bias0": "../midi/A_bias0/user_untitled_active8.mid",
+        "bias1_25": "../midi/B_bias1_25/user_untitled_active8.mid",
+        "bias0_crop": "../midi/crop_4bars/A_bias0/user_untitled_active8.mid",
+        "bias0_full": "../midi/full_arrangement/A_bias0/user_untitled_active8.mid",
+        "bias0_infill_only": "../midi/infill_only/A_bias0/user_untitled_active8.mid",
+        "bias1_25_crop": "../midi/crop_4bars/B_bias1_25/user_untitled_active8.mid",
+        "bias1_25_full": "../midi/full_arrangement/B_bias1_25/user_untitled_active8.mid",
+        "bias1_25_infill_only": "../midi/infill_only/B_bias1_25/user_untitled_active8.mid"
+      },
+      "generated_infill_note_count": {
+        "bias0": 5,
+        "bias1_25": 5
+      }
+    }
+  ]
+}

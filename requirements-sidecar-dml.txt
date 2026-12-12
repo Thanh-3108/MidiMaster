@@ -1,0 +1,13 @@
+# Optional DirectML sidecar environment (AMD / Intel GPUs on Windows).
+#
+# Usage:
+#   python -m venv D:\MidiMaster_Env_DML
+#   D:\MidiMaster_Env_DML\Scripts\python.exe -m pip install -r requirements-sidecar-dml.txt
+#   Launch_MidiMaster_Standalone.bat   (set MIDIMASTER_DEVICE=dml)
+#
+# torch-directml 0.2.5.dev240914 only works with the torch 2.4.1 CPU wheels.
+-r requirements-sidecar.txt
+torch==2.4.1
+torchvision==0.19.1
+torch-directml==0.2.5.dev240914
+numpy==1.26.4

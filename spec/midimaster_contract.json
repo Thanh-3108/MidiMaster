@@ -1,0 +1,6153 @@
+{
+  "schema_version": "1.0.0",
+  "status": "python_runtime_ssot",
+  "notes": [
+    "Python instruments.py reads this contract as the runtime ontology source.",
+    "Pitch ranges preserve current helper behavior and are provisional pending instrument-by-instrument review.",
+    "default_role is null unless explicitly present in the existing image ensemble preset."
+  ],
+  "model_spec": {
+    "vocab_size": 852,
+    "sequence_length": 2048,
+    "ticks_per_beat": 24,
+    "token_ids_sha256": "6309744bf13879e3c7073f4c57624de6698f013a56548ce5435c08d2b435f604"
+  },
+  "token_ids": {
+    "<PAD>": 0,
+    "<BOS>": 1,
+    "<EOS>": 2,
+    "<SEP>": 3,
+    "<FIM_PREFIX>": 4,
+    "<FIM_MIDDLE>": 5,
+    "<FIM_SUFFIX>": 6,
+    "<TRACK_END>": 7,
+    "TEMPO_0": 8,
+    "TEMPO_1": 9,
+    "TEMPO_2": 10,
+    "TEMPO_3": 11,
+    "TEMPO_4": 12,
+    "TEMPO_5": 13,
+    "TEMPO_6": 14,
+    "TEMPO_7": 15,
+    "TEMPO_8": 16,
+    "TEMPO_9": 17,
+    "TEMPO_10": 18,
+    "TEMPO_11": 19,
+    "TEMPO_12": 20,
+    "TEMPO_13": 21,
+    "TEMPO_14": 22,
+    "TEMPO_15": 23,
+    "TEMPO_16": 24,
+    "TEMPO_17": 25,
+    "TEMPO_18": 26,
+    "TEMPO_19": 27,
+    "TEMPO_20": 28,
+    "TEMPO_21": 29,
+    "TEMPO_22": 30,
+    "TEMPO_23": 31,
+    "TEMPO_24": 32,
+    "TEMPO_25": 33,
+    "TEMPO_26": 34,
+    "TEMPO_27": 35,
+    "TEMPO_28": 36,
+    "TEMPO_29": 37,
+    "TEMPO_30": 38,
+    "TEMPO_31": 39,
+    "TIMESIG_4_4": 40,
+    "TIMESIG_3_4": 41,
+    "TIMESIG_6_8": 42,
+    "TIMESIG_2_4": 43,
+    "TIMESIG_5_4": 44,
+    "TIMESIG_2_2": 45,
+    "TIMESIG_3_8": 46,
+    "TIMESIG_9_8": 47,
+    "TIMESIG_12_8": 48,
+    "TIMESIG_6_4": 49,
+    "TIMESIG_7_8": 50,
+    "TIMESIG_OTHER": 51,
+    "SCALE_MAJOR": 52,
+    "SCALE_MINOR": 53,
+    "SCALE_PENTATONIC": 54,
+    "SCALE_OTHER": 55,
+    "DENSITY_LOW": 56,
+    "DENSITY_MED": 57,
+    "DENSITY_HIGH": 58,
+    "REQ_INST_0": 59,
+    "REQ_INST_1": 60,
+    "REQ_INST_2": 61,
+    "REQ_INST_3": 62,
+    "REQ_INST_4": 63,
+    "REQ_INST_5": 64,
+    "REQ_INST_6": 65,
+    "REQ_INST_7": 66,
+    "REQ_INST_8": 67,
+    "REQ_INST_9": 68,
+    "REQ_INST_10": 69,
+    "REQ_INST_11": 70,
+    "REQ_INST_12": 71,
+    "REQ_INST_13": 72,
+    "REQ_INST_14": 73,
+    "REQ_INST_15": 74,
+    "REQ_INST_16": 75,
+    "REQ_INST_17": 76,
+    "REQ_INST_18": 77,
+    "REQ_INST_19": 78,
+    "REQ_INST_20": 79,
+    "REQ_INST_21": 80,
+    "REQ_INST_22": 81,
+    "REQ_INST_23": 82,
+    "REQ_INST_24": 83,
+    "REQ_INST_25": 84,
+    "REQ_INST_26": 85,
+    "REQ_INST_27": 86,
+    "REQ_INST_28": 87,
+    "REQ_INST_29": 88,
+    "REQ_INST_30": 89,
+    "REQ_INST_31": 90,
+    "REQ_INST_32": 91,
+    "REQ_INST_33": 92,
+    "REQ_INST_34": 93,
+    "REQ_INST_35": 94,
+    "REQ_INST_36": 95,
+    "REQ_INST_37": 96,
+    "REQ_INST_38": 97,
+    "REQ_INST_39": 98,
+    "REQ_INST_40": 99,
+    "REQ_INST_41": 100,
+    "REQ_INST_42": 101,
+    "REQ_INST_43": 102,
+    "REQ_INST_44": 103,
+    "REQ_INST_45": 104,
+    "REQ_INST_46": 105,
+    "REQ_INST_47": 106,
+    "REQ_INST_48": 107,
+    "REQ_INST_49": 108,
+    "REQ_INST_50": 109,
+    "REQ_INST_51": 110,
+    "REQ_INST_52": 111,
+    "REQ_INST_53": 112,
+    "REQ_INST_54": 113,
+    "REQ_INST_55": 114,
+    "REQ_INST_56": 115,
+    "REQ_INST_57": 116,
+    "REQ_INST_58": 117,
+    "REQ_INST_59": 118,
+    "REQ_INST_60": 119,
+    "REQ_INST_61": 120,
+    "REQ_INST_62": 121,
+    "REQ_INST_63": 122,
+    "REQ_INST_64": 123,
+    "REQ_INST_65": 124,
+    "REQ_INST_66": 125,
+    "REQ_INST_67": 126,
+    "REQ_INST_68": 127,
+    "REQ_INST_69": 128,
+    "REQ_INST_70": 129,
+    "REQ_INST_71": 130,
+    "REQ_INST_72": 131,
+    "REQ_INST_73": 132,
+    "REQ_INST_74": 133,
+    "REQ_INST_75": 134,
+    "REQ_INST_76": 135,
+    "REQ_INST_77": 136,
+    "REQ_INST_78": 137,
+    "REQ_INST_79": 138,
+    "REQ_INST_80": 139,
+    "REQ_INST_81": 140,
+    "REQ_INST_82": 141,
+    "REQ_INST_83": 142,
+    "REQ_INST_84": 143,
+    "REQ_INST_85": 144,
+    "REQ_INST_86": 145,
+    "REQ_INST_87": 146,
+    "REQ_INST_88": 147,
+    "REQ_INST_89": 148,
+    "REQ_INST_90": 149,
+    "REQ_INST_91": 150,
+    "REQ_INST_92": 151,
+    "REQ_INST_93": 152,
+    "REQ_INST_94": 153,
+    "REQ_INST_95": 154,
+    "REQ_INST_96": 155,
+    "REQ_INST_97": 156,
+    "REQ_INST_98": 157,
+    "REQ_INST_99": 158,
+    "REQ_INST_100": 159,
+    "REQ_INST_101": 160,
+    "REQ_INST_102": 161,
+    "REQ_INST_103": 162,
+    "REQ_INST_104": 163,
+    "REQ_INST_105": 164,
+    "REQ_INST_106": 165,
+    "REQ_INST_107": 166,
+    "REQ_INST_108": 167,
+    "REQ_INST_109": 168,
+    "REQ_INST_110": 169,
+    "REQ_INST_111": 170,
+    "REQ_INST_112": 171,
+    "REQ_INST_113": 172,
+    "REQ_INST_114": 173,
+    "REQ_INST_115": 174,
+    "REQ_INST_116": 175,
+    "REQ_INST_117": 176,
+    "REQ_INST_118": 177,
+    "REQ_INST_119": 178,
+    "REQ_INST_120": 179,
+    "REQ_INST_121": 180,
+    "REQ_INST_122": 181,
+    "REQ_INST_123": 182,
+    "REQ_INST_124": 183,
+    "REQ_INST_125": 184,
+    "REQ_INST_126": 185,
+    "REQ_INST_127": 186,
+    "REQ_INST_128": 187,
+    "REQ_INST_129": 188,
+    "REQ_INST_130": 189,
+    "REQ_INST_131": 190,
+    "REQ_INST_132": 191,
+    "REQ_INST_133": 192,
+    "REQ_INST_134": 193,
+    "REQ_INST_135": 194,
+    "REQ_INST_136": 195,
+    "REQ_INST_137": 196,
+    "REQ_INST_138": 197,
+    "REQ_INST_139": 198,
+    "BAR": 199,
+    "CHORD_NONE": 200,
+    "CHORD_C_maj": 201,
+    "CHORD_C_min": 202,
+    "CHORD_C_7": 203,
+    "CHORD_C_maj7": 204,
+    "CHORD_C_min7": 205,
+    "CHORD_C_sus": 206,
+    "CHORD_Cs_maj": 207,
+    "CHORD_Cs_min": 208,
+    "CHORD_Cs_7": 209,
+    "CHORD_Cs_maj7": 210,
+    "CHORD_Cs_min7": 211,
+    "CHORD_Cs_sus": 212,
+    "CHORD_D_maj": 213,
+    "CHORD_D_min": 214,
+    "CHORD_D_7": 215,
+    "CHORD_D_maj7": 216,
+    "CHORD_D_min7": 217,
+    "CHORD_D_sus": 218,
+    "CHORD_Ds_maj": 219,
+    "CHORD_Ds_min": 220,
+    "CHORD_Ds_7": 221,
+    "CHORD_Ds_maj7": 222,
+    "CHORD_Ds_min7": 223,
+    "CHORD_Ds_sus": 224,
+    "CHORD_E_maj": 225,
+    "CHORD_E_min": 226,
+    "CHORD_E_7": 227,
+    "CHORD_E_maj7": 228,
+    "CHORD_E_min7": 229,
+    "CHORD_E_sus": 230,
+    "CHORD_F_maj": 231,
+    "CHORD_F_min": 232,
+    "CHORD_F_7": 233,
+    "CHORD_F_maj7": 234,
+    "CHORD_F_min7": 235,
+    "CHORD_F_sus": 236,
+    "CHORD_Fs_maj": 237,
+    "CHORD_Fs_min": 238,
+    "CHORD_Fs_7": 239,
+    "CHORD_Fs_maj7": 240,
+    "CHORD_Fs_min7": 241,
+    "CHORD_Fs_sus": 242,
+    "CHORD_G_maj": 243,
+    "CHORD_G_min": 244,
+    "CHORD_G_7": 245,
+    "CHORD_G_maj7": 246,
+    "CHORD_G_min7": 247,
+    "CHORD_G_sus": 248,
+    "CHORD_Gs_maj": 249,
+    "CHORD_Gs_min": 250,
+    "CHORD_Gs_7": 251,
+    "CHORD_Gs_maj7": 252,
+    "CHORD_Gs_min7": 253,
+    "CHORD_Gs_sus": 254,
+    "CHORD_A_maj": 255,
+    "CHORD_A_min": 256,
+    "CHORD_A_7": 257,
+    "CHORD_A_maj7": 258,
+    "CHORD_A_min7": 259,
+    "CHORD_A_sus": 260,
+    "CHORD_As_maj": 261,
+    "CHORD_As_min": 262,
+    "CHORD_As_7": 263,
+    "CHORD_As_maj7": 264,
+    "CHORD_As_min7": 265,
+    "CHORD_As_sus": 266,
+    "CHORD_B_maj": 267,
+    "CHORD_B_min": 268,
+    "CHORD_B_7": 269,
+    "CHORD_B_maj7": 270,
+    "CHORD_B_min7": 271,
+    "CHORD_B_sus": 272,
+    "POS_0": 273,
+    "POS_1": 274,
+    "POS_2": 275,
+    "POS_3": 276,
+    "POS_4": 277,
+    "POS_5": 278,
+    "POS_6": 279,
+    "POS_7": 280,
+    "POS_8": 281,
+    "POS_9": 282,
+    "POS_10": 283,
+    "POS_11": 284,
+    "POS_12": 285,
+    "POS_13": 286,
+    "POS_14": 287,
+    "POS_15": 288,
+    "POS_16": 289,
+    "POS_17": 290,
+    "POS_18": 291,
+    "POS_19": 292,
+    "POS_20": 293,
+    "POS_21": 294,
+    "POS_22": 295,
+    "POS_23": 296,
+    "POS_24": 297,
+    "POS_25": 298,
+    "POS_26": 299,
+    "POS_27": 300,
+    "POS_28": 301,
+    "POS_29": 302,
+    "POS_30": 303,
+    "POS_31": 304,
+    "POS_32": 305,
+    "POS_33": 306,
+    "POS_34": 307,
+    "POS_35": 308,
+    "POS_36": 309,
+    "POS_37": 310,
+    "POS_38": 311,
+    "POS_39": 312,
+    "POS_40": 313,
+    "POS_41": 314,
+    "POS_42": 315,
+    "POS_43": 316,
+    "POS_44": 317,
+    "POS_45": 318,
+    "POS_46": 319,
+    "POS_47": 320,
+    "POS_48": 321,
+    "POS_49": 322,
+    "POS_50": 323,
+    "POS_51": 324,
+    "POS_52": 325,
+    "POS_53": 326,
+    "POS_54": 327,
+    "POS_55": 328,
+    "POS_56": 329,
+    "POS_57": 330,
+    "POS_58": 331,
+    "POS_59": 332,
+    "POS_60": 333,
+    "POS_61": 334,
+    "POS_62": 335,
+    "POS_63": 336,
+    "POS_64": 337,
+    "POS_65": 338,
+    "POS_66": 339,
+    "POS_67": 340,
+    "POS_68": 341,
+    "POS_69": 342,
+    "POS_70": 343,
+    "POS_71": 344,
+    "POS_72": 345,
+    "POS_73": 346,
+    "POS_74": 347,
+    "POS_75": 348,
+    "POS_76": 349,
+    "POS_77": 350,
+    "POS_78": 351,
+    "POS_79": 352,
+    "POS_80": 353,
+    "POS_81": 354,
+    "POS_82": 355,
+    "POS_83": 356,
+    "POS_84": 357,
+    "POS_85": 358,
+    "POS_86": 359,
+    "POS_87": 360,
+    "POS_88": 361,
+    "POS_89": 362,
+    "POS_90": 363,
+    "POS_91": 364,
+    "POS_92": 365,
+    "POS_93": 366,
+    "POS_94": 367,
+    "POS_95": 368,
+    "POS_96": 369,
+    "POS_97": 370,
+    "POS_98": 371,
+    "POS_99": 372,
+    "POS_100": 373,
+    "POS_101": 374,
+    "POS_102": 375,
+    "POS_103": 376,
+    "POS_104": 377,
+    "POS_105": 378,
+    "POS_106": 379,
+    "POS_107": 380,
+    "POS_108": 381,
+    "POS_109": 382,
+    "POS_110": 383,
+    "POS_111": 384,
+    "POS_112": 385,
+    "POS_113": 386,
+    "POS_114": 387,
+    "POS_115": 388,
+    "POS_116": 389,
+    "POS_117": 390,
+    "POS_118": 391,
+    "POS_119": 392,
+    "POS_120": 393,
+    "POS_121": 394,
+    "POS_122": 395,
+    "POS_123": 396,
+    "POS_124": 397,
+    "POS_125": 398,
+    "POS_126": 399,
+    "POS_127": 400,
+    "POS_128": 401,
+    "POS_129": 402,
+    "POS_130": 403,
+    "POS_131": 404,
+    "POS_132": 405,
+    "POS_133": 406,
+    "POS_134": 407,
+    "POS_135": 408,
+    "POS_136": 409,
+    "POS_137": 410,
+    "POS_138": 411,
+    "POS_139": 412,
+    "POS_140": 413,
+    "POS_141": 414,
+    "POS_142": 415,
+    "POS_143": 416,
+    "INST_0": 417,
+    "INST_1": 418,
+    "INST_2": 419,
+    "INST_3": 420,
+    "INST_4": 421,
+    "INST_5": 422,
+    "INST_6": 423,
+    "INST_7": 424,
+    "INST_8": 425,
+    "INST_9": 426,
+    "INST_10": 427,
+    "INST_11": 428,
+    "INST_12": 429,
+    "INST_13": 430,
+    "INST_14": 431,
+    "INST_15": 432,
+    "INST_16": 433,
+    "INST_17": 434,
+    "INST_18": 435,
+    "INST_19": 436,
+    "INST_20": 437,
+    "INST_21": 438,
+    "INST_22": 439,
+    "INST_23": 440,
+    "INST_24": 441,
+    "INST_25": 442,
+    "INST_26": 443,
+    "INST_27": 444,
+    "INST_28": 445,
+    "INST_29": 446,
+    "INST_30": 447,
+    "INST_31": 448,
+    "INST_32": 449,
+    "INST_33": 450,
+    "INST_34": 451,
+    "INST_35": 452,
+    "INST_36": 453,
+    "INST_37": 454,
+    "INST_38": 455,
+    "INST_39": 456,
+    "INST_40": 457,
+    "INST_41": 458,
+    "INST_42": 459,
+    "INST_43": 460,
+    "INST_44": 461,
+    "INST_45": 462,
+    "INST_46": 463,
+    "INST_47": 464,
+    "INST_48": 465,
+    "INST_49": 466,
+    "INST_50": 467,
+    "INST_51": 468,
+    "INST_52": 469,
+    "INST_53": 470,
+    "INST_54": 471,
+    "INST_55": 472,
+    "INST_56": 473,
+    "INST_57": 474,
+    "INST_58": 475,
+    "INST_59": 476,
+    "INST_60": 477,
+    "INST_61": 478,
+    "INST_62": 479,
+    "INST_63": 480,
+    "INST_64": 481,
+    "INST_65": 482,
+    "INST_66": 483,
+    "INST_67": 484,
+    "INST_68": 485,
+    "INST_69": 486,
+    "INST_70": 487,
+    "INST_71": 488,
+    "INST_72": 489,
+    "INST_73": 490,
+    "INST_74": 491,
+    "INST_75": 492,
+    "INST_76": 493,
+    "INST_77": 494,
+    "INST_78": 495,
+    "INST_79": 496,
+    "INST_80": 497,
+    "INST_81": 498,
+    "INST_82": 499,
+    "INST_83": 500,
+    "INST_84": 501,
+    "INST_85": 502,
+    "INST_86": 503,
+    "INST_87": 504,
+    "INST_88": 505,
+    "INST_89": 506,
+    "INST_90": 507,
+    "INST_91": 508,
+    "INST_92": 509,
+    "INST_93": 510,
+    "INST_94": 511,
+    "INST_95": 512,
+    "INST_96": 513,
+    "INST_97": 514,
+    "INST_98": 515,
+    "INST_99": 516,
+    "INST_100": 517,
+    "INST_101": 518,
+    "INST_102": 519,
+    "INST_103": 520,
+    "INST_104": 521,
+    "INST_105": 522,
+    "INST_106": 523,
+    "INST_107": 524,
+    "INST_108": 525,
+    "INST_109": 526,
+    "INST_110": 527,
+    "INST_111": 528,
+    "INST_112": 529,
+    "INST_113": 530,
+    "INST_114": 531,
+    "INST_115": 532,
+    "INST_116": 533,
+    "INST_117": 534,
+    "INST_118": 535,
+    "INST_119": 536,
+    "INST_120": 537,
+    "INST_121": 538,
+    "INST_122": 539,
+    "INST_123": 540,
+    "INST_124": 541,
+    "INST_125": 542,
+    "INST_126": 543,
+    "INST_127": 544,
+    "INST_128": 545,
+    "INST_129": 546,
+    "INST_130": 547,
+    "INST_131": 548,
+    "INST_132": 549,
+    "INST_133": 550,
+    "INST_134": 551,
+    "INST_135": 552,
+    "INST_136": 553,
+    "INST_137": 554,
+    "INST_138": 555,
+    "INST_139": 556,
+    "ROLE_0": 557,
+    "ROLE_1": 558,
+    "ROLE_2": 559,
+    "ROLE_3": 560,
+    "ROLE_4": 561,
+    "ROLE_5": 562,
+    "ROLE_6": 563,
+    "PITCH_0": 564,
+    "PITCH_1": 565,
+    "PITCH_2": 566,
+    "PITCH_3": 567,
+    "PITCH_4": 568,
+    "PITCH_5": 569,
+    "PITCH_6": 570,
+    "PITCH_7": 571,
+    "PITCH_8": 572,
+    "PITCH_9": 573,
+    "PITCH_10": 574,
+    "PITCH_11": 575,
+    "PITCH_12": 576,
+    "PITCH_13": 577,
+    "PITCH_14": 578,
+    "PITCH_15": 579,
+    "PITCH_16": 580,
+    "PITCH_17": 581,
+    "PITCH_18": 582,
+    "PITCH_19": 583,
+    "PITCH_20": 584,
+    "PITCH_21": 585,
+    "PITCH_22": 586,
+    "PITCH_23": 587,
+    "PITCH_24": 588,
+    "PITCH_25": 589,
+    "PITCH_26": 590,
+    "PITCH_27": 591,
+    "PITCH_28": 592,
+    "PITCH_29": 593,
+    "PITCH_30": 594,
+    "PITCH_31": 595,
+    "PITCH_32": 596,
+    "PITCH_33": 597,
+    "PITCH_34": 598,
+    "PITCH_35": 599,
+    "PITCH_36": 600,
+    "PITCH_37": 601,
+    "PITCH_38": 602,
+    "PITCH_39": 603,
+    "PITCH_40": 604,
+    "PITCH_41": 605,
+    "PITCH_42": 606,
+    "PITCH_43": 607,
+    "PITCH_44": 608,
+    "PITCH_45": 609,
+    "PITCH_46": 610,
+    "PITCH_47": 611,
+    "PITCH_48": 612,
+    "PITCH_49": 613,
+    "PITCH_50": 614,
+    "PITCH_51": 615,
+    "PITCH_52": 616,
+    "PITCH_53": 617,
+    "PITCH_54": 618,
+    "PITCH_55": 619,
+    "PITCH_56": 620,
+    "PITCH_57": 621,
+    "PITCH_58": 622,
+    "PITCH_59": 623,
+    "PITCH_60": 624,
+    "PITCH_61": 625,
+    "PITCH_62": 626,
+    "PITCH_63": 627,
+    "PITCH_64": 628,
+    "PITCH_65": 629,
+    "PITCH_66": 630,
+    "PITCH_67": 631,
+    "PITCH_68": 632,
+    "PITCH_69": 633,
+    "PITCH_70": 634,
+    "PITCH_71": 635,
+    "PITCH_72": 636,
+    "PITCH_73": 637,
+    "PITCH_74": 638,
+    "PITCH_75": 639,
+    "PITCH_76": 640,
+    "PITCH_77": 641,
+    "PITCH_78": 642,
+    "PITCH_79": 643,
+    "PITCH_80": 644,
+    "PITCH_81": 645,
+    "PITCH_82": 646,
+    "PITCH_83": 647,
+    "PITCH_84": 648,
+    "PITCH_85": 649,
+    "PITCH_86": 650,
+    "PITCH_87": 651,
+    "PITCH_88": 652,
+    "PITCH_89": 653,
+    "PITCH_90": 654,
+    "PITCH_91": 655,
+    "PITCH_92": 656,
+    "PITCH_93": 657,
+    "PITCH_94": 658,
+    "PITCH_95": 659,
+    "PITCH_96": 660,
+    "PITCH_97": 661,
+    "PITCH_98": 662,
+    "PITCH_99": 663,
+    "PITCH_100": 664,
+    "PITCH_101": 665,
+    "PITCH_102": 666,
+    "PITCH_103": 667,
+    "PITCH_104": 668,
+    "PITCH_105": 669,
+    "PITCH_106": 670,
+    "PITCH_107": 671,
+    "PITCH_108": 672,
+    "PITCH_109": 673,
+    "PITCH_110": 674,
+    "PITCH_111": 675,
+    "PITCH_112": 676,
+    "PITCH_113": 677,
+    "PITCH_114": 678,
+    "PITCH_115": 679,
+    "PITCH_116": 680,
+    "PITCH_117": 681,
+    "PITCH_118": 682,
+    "PITCH_119": 683,
+    "PITCH_120": 684,
+    "PITCH_121": 685,
+    "PITCH_122": 686,
+    "PITCH_123": 687,
+    "PITCH_124": 688,
+    "PITCH_125": 689,
+    "PITCH_126": 690,
+    "PITCH_127": 691,
+    "DRUM_27": 692,
+    "DRUM_28": 693,
+    "DRUM_29": 694,
+    "DRUM_30": 695,
+    "DRUM_31": 696,
+    "DRUM_32": 697,
+    "DRUM_33": 698,
+    "DRUM_34": 699,
+    "DRUM_35": 700,
+    "DRUM_36": 701,
+    "DRUM_37": 702,
+    "DRUM_38": 703,
+    "DRUM_39": 704,
+    "DRUM_40": 705,
+    "DRUM_41": 706,
+    "DRUM_42": 707,
+    "DRUM_43": 708,
+    "DRUM_44": 709,
+    "DRUM_45": 710,
+    "DRUM_46": 711,
+    "DRUM_47": 712,
+    "DRUM_48": 713,
+    "DRUM_49": 714,
+    "DRUM_50": 715,
+    "DRUM_51": 716,
+    "DRUM_52": 717,
+    "DRUM_53": 718,
+    "DRUM_54": 719,
+    "DRUM_55": 720,
+    "DRUM_56": 721,
+    "DRUM_57": 722,
+    "DRUM_58": 723,
+    "DRUM_59": 724,
+    "DRUM_60": 725,
+    "DRUM_61": 726,
+    "DRUM_62": 727,
+    "DRUM_63": 728,
+    "DRUM_64": 729,
+    "DRUM_65": 730,
+    "DRUM_66": 731,
+    "DRUM_67": 732,
+    "DRUM_68": 733,
+    "DRUM_69": 734,
+    "DRUM_70": 735,
+    "DRUM_71": 736,
+    "DRUM_72": 737,
+    "DRUM_73": 738,
+    "DRUM_74": 739,
+    "DRUM_75": 740,
+    "DRUM_76": 741,
+    "DRUM_77": 742,
+    "DRUM_78": 743,
+    "DRUM_79": 744,
+    "DRUM_80": 745,
+    "DRUM_81": 746,
+    "DRUM_82": 747,
+    "DRUM_83": 748,
+    "DRUM_84": 749,
+    "DRUM_85": 750,
+    "DRUM_86": 751,
+    "DRUM_87": 752,
+    "VEL_0": 753,
+    "VEL_1": 754,
+    "VEL_2": 755,
+    "VEL_3": 756,
+    "VEL_4": 757,
+    "VEL_5": 758,
+    "VEL_6": 759,
+    "VEL_7": 760,
+    "VEL_8": 761,
+    "VEL_9": 762,
+    "VEL_10": 763,
+    "VEL_11": 764,
+    "VEL_12": 765,
+    "VEL_13": 766,
+    "VEL_14": 767,
+    "VEL_15": 768,
+    "VEL_16": 769,
+    "VEL_17": 770,
+    "VEL_18": 771,
+    "VEL_19": 772,
+    "VEL_20": 773,
+    "VEL_21": 774,
+    "VEL_22": 775,
+    "VEL_23": 776,
+    "VEL_24": 777,
+    "VEL_25": 778,
+    "VEL_26": 779,
+    "VEL_27": 780,
+    "VEL_28": 781,
+    "VEL_29": 782,
+    "VEL_30": 783,
+    "VEL_31": 784,
+    "DUR_0": 785,
+    "DUR_1": 786,
+    "DUR_2": 787,
+    "DUR_3": 788,
+    "DUR_4": 789,
+    "DUR_5": 790,
+    "DUR_6": 791,
+    "DUR_7": 792,
+    "DUR_8": 793,
+    "DUR_9": 794,
+    "DUR_10": 795,
+    "DUR_11": 796,
+    "DUR_12": 797,
+    "DUR_13": 798,
+    "DUR_14": 799,
+    "DUR_15": 800,
+    "DUR_16": 801,
+    "DUR_17": 802,
+    "DUR_18": 803,
+    "DUR_19": 804,
+    "DUR_20": 805,
+    "DUR_21": 806,
+    "DUR_22": 807,
+    "DUR_23": 808,
+    "DUR_24": 809,
+    "DUR_25": 810,
+    "DUR_26": 811,
+    "DUR_27": 812,
+    "DUR_28": 813,
+    "DUR_29": 814,
+    "DUR_30": 815,
+    "DUR_31": 816,
+    "DUR_32": 817,
+    "DUR_33": 818,
+    "DUR_34": 819,
+    "DUR_35": 820,
+    "DUR_36": 821,
+    "DUR_37": 822,
+    "DUR_38": 823,
+    "DUR_39": 824,
+    "DUR_40": 825,
+    "DUR_41": 826,
+    "DUR_42": 827,
+    "DUR_43": 828,
+    "DUR_44": 829,
+    "DUR_45": 830,
+    "DUR_46": 831,
+    "DUR_47": 832,
+    "BEND_0": 833,
+    "BEND_1": 834,
+    "BEND_2": 835,
+    "BEND_3": 836,
+    "BEND_4": 837,
+    "BEND_5": 838,
+    "BEND_6": 839,
+    "BEND_7": 840,
+    "BEND_8": 841,
+    "BEND_9": 842,
+    "BEND_10": 843,
+    "BEND_11": 844,
+    "BEND_12": 845,
+    "BEND_13": 846,
+    "BEND_14": 847,
+    "BEND_15": 848,
+    "BEND_16": 849,
+    "PEDAL_0": 850,
+    "PEDAL_1": 851
+  },
+  "roles": [
+    {
+      "id": 0,
+      "name": "MELODY_LEAD"
+    },
+    {
+      "id": 1,
+      "name": "COUNTER_ARP"
+    },
+    {
+      "id": 2,
+      "name": "HARMONY_PAD"
+    },
+    {
+      "id": 3,
+      "name": "ACCOMPANIMENT"
+    },
+    {
+      "id": 4,
+      "name": "ENSEMBLE_INNER"
+    },
+    {
+      "id": 5,
+      "name": "BASS"
+    },
+    {
+      "id": 6,
+      "name": "DRUMS"
+    }
+  ],
+  "instruments": [
+    {
+      "instrument_id": 0,
+      "name": "Acoustic Grand Piano",
+      "gm_program": 0,
+      "is_drum": false,
+      "default_role": "ACCOMPANIMENT",
+      "allowed_roles": [
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 1,
+      "name": "Bright Acoustic Piano",
+      "gm_program": 1,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 2,
+      "name": "Electric Grand Piano",
+      "gm_program": 2,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 3,
+      "name": "Honky-tonk Piano",
+      "gm_program": 3,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 4,
+      "name": "Electric Piano 1",
+      "gm_program": 4,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 5,
+      "name": "Electric Piano 2",
+      "gm_program": 5,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 6,
+      "name": "Harpsichord",
+      "gm_program": 6,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 7,
+      "name": "Clavinet",
+      "gm_program": 7,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 8,
+      "name": "Celesta",
+      "gm_program": 8,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 9,
+      "name": "Glockenspiel",
+      "gm_program": 9,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 10,
+      "name": "Music Box",
+      "gm_program": 10,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 11,
+      "name": "Vibraphone",
+      "gm_program": 11,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 12,
+      "name": "Marimba",
+      "gm_program": 12,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 13,
+      "name": "Xylophone",
+      "gm_program": 13,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 14,
+      "name": "Tubular Bells",
+      "gm_program": 14,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 15,
+      "name": "Dulcimer",
+      "gm_program": 15,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 16,
+      "name": "Drawbar Organ",
+      "gm_program": 16,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 17,
+      "name": "Percussive Organ",
+      "gm_program": 17,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 18,
+      "name": "Rock Organ",
+      "gm_program": 18,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 19,
+      "name": "Church Organ",
+      "gm_program": 19,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 20,
+      "name": "Reed Organ",
+      "gm_program": 20,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 21,
+      "name": "Accordion",
+      "gm_program": 21,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 22,
+      "name": "Harmonica",
+      "gm_program": 22,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 23,
+      "name": "Tango Accordion",
+      "gm_program": 23,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 24,
+      "name": "Acoustic Guitar (Nylon)",
+      "gm_program": 24,
+      "is_drum": false,
+      "default_role": "ACCOMPANIMENT",
+      "allowed_roles": [
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          40,
+          84
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 25,
+      "name": "Acoustic Guitar (Steel)",
+      "gm_program": 25,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          40,
+          84
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 26,
+      "name": "Electric Guitar (Jazz)",
+      "gm_program": 26,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          40,
+          84
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 27,
+      "name": "Electric Guitar (Clean)",
+      "gm_program": 27,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          40,
+          84
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 28,
+      "name": "Electric Guitar (Muted)",
+      "gm_program": 28,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          40,
+          84
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 29,
+      "name": "Overdriven Guitar",
+      "gm_program": 29,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          40,
+          84
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 30,
+      "name": "Distortion Guitar",
+      "gm_program": 30,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          40,
+          84
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 31,
+      "name": "Guitar Harmonics",
+      "gm_program": 31,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          40,
+          84
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 32,
+      "name": "Acoustic Bass",
+      "gm_program": 32,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          28,
+          58
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 33,
+      "name": "Electric Bass (Finger)",
+      "gm_program": 33,
+      "is_drum": false,
+      "default_role": "BASS",
+      "allowed_roles": [
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          28,
+          58
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 34,
+      "name": "Electric Bass (Pick)",
+      "gm_program": 34,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          28,
+          58
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 35,
+      "name": "Fretless Bass",
+      "gm_program": 35,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          28,
+          58
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 36,
+      "name": "Slap Bass 1",
+      "gm_program": 36,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          28,
+          58
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 37,
+      "name": "Slap Bass 2",
+      "gm_program": 37,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          28,
+          58
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 38,
+      "name": "Synth Bass 1",
+      "gm_program": 38,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          28,
+          58
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 39,
+      "name": "Synth Bass 2",
+      "gm_program": 39,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          28,
+          58
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 40,
+      "name": "Violin",
+      "gm_program": 40,
+      "is_drum": false,
+      "default_role": "MELODY_LEAD",
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          55,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 41,
+      "name": "Viola",
+      "gm_program": 41,
+      "is_drum": false,
+      "default_role": "ENSEMBLE_INNER",
+      "allowed_roles": [
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          48,
+          81
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 42,
+      "name": "Cello",
+      "gm_program": 42,
+      "is_drum": false,
+      "default_role": "ENSEMBLE_INNER",
+      "allowed_roles": [
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          36,
+          74
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 43,
+      "name": "Contrabass",
+      "gm_program": 43,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          28,
+          58
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 44,
+      "name": "Tremolo Strings",
+      "gm_program": 44,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 45,
+      "name": "Pizzicato Strings",
+      "gm_program": 45,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 46,
+      "name": "Orchestral Harp",
+      "gm_program": 46,
+      "is_drum": false,
+      "default_role": "COUNTER_ARP",
+      "allowed_roles": [
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          45,
+          90
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 47,
+      "name": "Timpani",
+      "gm_program": 47,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 48,
+      "name": "String Ensemble 1",
+      "gm_program": 48,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 49,
+      "name": "String Ensemble 2",
+      "gm_program": 49,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 50,
+      "name": "Synth Strings 1",
+      "gm_program": 50,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 51,
+      "name": "Synth Strings 2",
+      "gm_program": 51,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 52,
+      "name": "Choir Aahs",
+      "gm_program": 52,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 53,
+      "name": "Voice Oohs",
+      "gm_program": 53,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 54,
+      "name": "Synth Voice",
+      "gm_program": 54,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 55,
+      "name": "Orchestra Hit",
+      "gm_program": 55,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 56,
+      "name": "Trumpet",
+      "gm_program": 56,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 57,
+      "name": "Trombone",
+      "gm_program": 57,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 58,
+      "name": "Tuba",
+      "gm_program": 58,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          34,
+          72
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 59,
+      "name": "Muted Trumpet",
+      "gm_program": 59,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 60,
+      "name": "French Horn",
+      "gm_program": 60,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 61,
+      "name": "Brass Section",
+      "gm_program": 61,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 62,
+      "name": "Synth Brass 1",
+      "gm_program": 62,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 63,
+      "name": "Synth Brass 2",
+      "gm_program": 63,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 64,
+      "name": "Soprano Sax",
+      "gm_program": 64,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 65,
+      "name": "Alto Sax",
+      "gm_program": 65,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 66,
+      "name": "Tenor Sax",
+      "gm_program": 66,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 67,
+      "name": "Baritone Sax",
+      "gm_program": 67,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 68,
+      "name": "Oboe",
+      "gm_program": 68,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 69,
+      "name": "English Horn",
+      "gm_program": 69,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 70,
+      "name": "Bassoon",
+      "gm_program": 70,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          34,
+          72
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 71,
+      "name": "Clarinet",
+      "gm_program": 71,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 72,
+      "name": "Piccolo",
+      "gm_program": 72,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          60,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 73,
+      "name": "Flute",
+      "gm_program": 73,
+      "is_drum": false,
+      "default_role": "MELODY_LEAD",
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          60,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 74,
+      "name": "Recorder",
+      "gm_program": 74,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          60,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 75,
+      "name": "Pan Flute",
+      "gm_program": 75,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          60,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 76,
+      "name": "Blown Bottle",
+      "gm_program": 76,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 77,
+      "name": "Shakuhachi",
+      "gm_program": 77,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          60,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 78,
+      "name": "Whistle",
+      "gm_program": 78,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 79,
+      "name": "Ocarina",
+      "gm_program": 79,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 80,
+      "name": "Lead 1 (Square)",
+      "gm_program": 80,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 81,
+      "name": "Lead 2 (Sawtooth)",
+      "gm_program": 81,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 82,
+      "name": "Lead 3 (Calliope)",
+      "gm_program": 82,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 83,
+      "name": "Lead 4 (Chiff)",
+      "gm_program": 83,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 84,
+      "name": "Lead 5 (Charang)",
+      "gm_program": 84,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 85,
+      "name": "Lead 6 (Voice)",
+      "gm_program": 85,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 86,
+      "name": "Lead 7 (Fifths)",
+      "gm_program": 86,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 87,
+      "name": "Lead 8 (Bass + Lead)",
+      "gm_program": 87,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 88,
+      "name": "Pad 1 (New Age)",
+      "gm_program": 88,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          45,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 89,
+      "name": "Pad 2 (Warm)",
+      "gm_program": 89,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          45,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 90,
+      "name": "Pad 3 (Polysynth)",
+      "gm_program": 90,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          45,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 91,
+      "name": "Pad 4 (Choir)",
+      "gm_program": 91,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          45,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 92,
+      "name": "Pad 5 (Bowed)",
+      "gm_program": 92,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          45,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 93,
+      "name": "Pad 6 (Metallic)",
+      "gm_program": 93,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          45,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 94,
+      "name": "Pad 7 (Halo)",
+      "gm_program": 94,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          45,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 95,
+      "name": "Pad 8 (Sweep)",
+      "gm_program": 95,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          45,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 96,
+      "name": "FX 1 (Rain)",
+      "gm_program": 96,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 97,
+      "name": "FX 2 (Soundtrack)",
+      "gm_program": 97,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 98,
+      "name": "FX 3 (Crystal)",
+      "gm_program": 98,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 99,
+      "name": "FX 4 (Atmosphere)",
+      "gm_program": 99,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 100,
+      "name": "FX 5 (Brightness)",
+      "gm_program": 100,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 101,
+      "name": "FX 6 (Goblins)",
+      "gm_program": 101,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 102,
+      "name": "FX 7 (Echoes)",
+      "gm_program": 102,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 103,
+      "name": "FX 8 (Sci-Fi)",
+      "gm_program": 103,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 104,
+      "name": "Sitar",
+      "gm_program": 104,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 105,
+      "name": "Banjo",
+      "gm_program": 105,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          45,
+          90
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 106,
+      "name": "Shamisen",
+      "gm_program": 106,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          45,
+          90
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 107,
+      "name": "Koto",
+      "gm_program": 107,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          45,
+          90
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 108,
+      "name": "Kalimba",
+      "gm_program": 108,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 109,
+      "name": "Bag pipe",
+      "gm_program": 109,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 110,
+      "name": "Fiddle",
+      "gm_program": 110,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          55,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 111,
+      "name": "Shanai",
+      "gm_program": 111,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 112,
+      "name": "Tinkle Bell",
+      "gm_program": 112,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 113,
+      "name": "Agogo",
+      "gm_program": 113,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 114,
+      "name": "Steel Drums",
+      "gm_program": 114,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 115,
+      "name": "Woodblock",
+      "gm_program": 115,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 116,
+      "name": "Taiko Drum",
+      "gm_program": 116,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 117,
+      "name": "Melodic Tom",
+      "gm_program": 117,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 118,
+      "name": "Synth Drum",
+      "gm_program": 118,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 119,
+      "name": "Reverse Cymbal",
+      "gm_program": 119,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 120,
+      "name": "Guitar Fret Noise",
+      "gm_program": 120,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 121,
+      "name": "Breath Noise",
+      "gm_program": 121,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 122,
+      "name": "Seashore",
+      "gm_program": 122,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 123,
+      "name": "Bird Tweet",
+      "gm_program": 123,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 124,
+      "name": "Telephone Ring",
+      "gm_program": 124,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 125,
+      "name": "Helicopter",
+      "gm_program": 125,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 126,
+      "name": "Applause",
+      "gm_program": 126,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 127,
+      "name": "Gunshot",
+      "gm_program": 127,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 128,
+      "name": "Drum Kit",
+      "gm_program": 0,
+      "is_drum": true,
+      "default_role": "DRUMS",
+      "allowed_roles": [
+        {
+          "id": 6,
+          "name": "DRUMS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          35,
+          81
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 129,
+      "name": "Erhu",
+      "gm_program": 110,
+      "is_drum": false,
+      "default_role": "MELODY_LEAD",
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          55,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 130,
+      "name": "Guzheng",
+      "gm_program": 107,
+      "is_drum": false,
+      "default_role": "ACCOMPANIMENT",
+      "allowed_roles": [
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          45,
+          90
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 131,
+      "name": "Pipa",
+      "gm_program": 106,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          45,
+          90
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 132,
+      "name": "Dizi",
+      "gm_program": 75,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          60,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 133,
+      "name": "Xiao",
+      "gm_program": 77,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          60,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 134,
+      "name": "Yangqin",
+      "gm_program": 15,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          45,
+          90
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 135,
+      "name": "Violin 2",
+      "gm_program": 48,
+      "is_drum": false,
+      "default_role": "ENSEMBLE_INNER",
+      "allowed_roles": [
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          52,
+          86
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 136,
+      "name": "New Age Synth Counter/Arp",
+      "gm_program": 88,
+      "is_drum": false,
+      "default_role": "COUNTER_ARP",
+      "allowed_roles": [
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          45,
+          96
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 137,
+      "name": "Zhonghu / Cello East",
+      "gm_program": 42,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          36,
+          74
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 138,
+      "name": "Guqin",
+      "gm_program": 107,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        },
+        {
+          "id": 2,
+          "name": "HARMONY_PAD"
+        },
+        {
+          "id": 3,
+          "name": "ACCOMPANIMENT"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 5,
+          "name": "BASS"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          45,
+          90
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    },
+    {
+      "instrument_id": 139,
+      "name": "Suona",
+      "gm_program": 111,
+      "is_drum": false,
+      "default_role": null,
+      "allowed_roles": [
+        {
+          "id": 0,
+          "name": "MELODY_LEAD"
+        },
+        {
+          "id": 4,
+          "name": "ENSEMBLE_INNER"
+        },
+        {
+          "id": 1,
+          "name": "COUNTER_ARP"
+        }
+      ],
+      "pitch_range_midi": {
+        "hard": [
+          24,
+          108
+        ],
+        "review_status": "provisional_legacy_mapping"
+      }
+    }
+  ],
+  "gm_program_names": [
+    "Acoustic Grand Piano",
+    "Bright Acoustic Piano",
+    "Electric Grand Piano",
+    "Honky-tonk Piano",
+    "Electric Piano 1",
+    "Electric Piano 2",
+    "Harpsichord",
+    "Clavinet",
+    "Celesta",
+    "Glockenspiel",
+    "Music Box",
+    "Vibraphone",
+    "Marimba",
+    "Xylophone",
+    "Tubular Bells",
+    "Dulcimer",
+    "Drawbar Organ",
+    "Percussive Organ",
+    "Rock Organ",
+    "Church Organ",
+    "Reed Organ",
+    "Accordion",
+    "Harmonica",
+    "Tango Accordion",
+    "Acoustic Guitar (Nylon)",
+    "Acoustic Guitar (Steel)",
+    "Electric Guitar (Jazz)",
+    "Electric Guitar (Clean)",
+    "Electric Guitar (Muted)",
+    "Overdriven Guitar",
+    "Distortion Guitar",
+    "Guitar Harmonics",
+    "Acoustic Bass",
+    "Electric Bass (Finger)",
+    "Electric Bass (Pick)",
+    "Fretless Bass",
+    "Slap Bass 1",
+    "Slap Bass 2",
+    "Synth Bass 1",
+    "Synth Bass 2",
+    "Violin",
+    "Viola",
+    "Cello",
+    "Contrabass",
+    "Tremolo Strings",
+    "Pizzicato Strings",
+    "Orchestral Harp",
+    "Timpani",
+    "String Ensemble 1",
+    "String Ensemble 2",
+    "Synth Strings 1",
+    "Synth Strings 2",
+    "Choir Aahs",
+    "Voice Oohs",
+    "Synth Voice",
+    "Orchestra Hit",
+    "Trumpet",
+    "Trombone",
+    "Tuba",
+    "Muted Trumpet",
+    "French Horn",
+    "Brass Section",
+    "Synth Brass 1",
+    "Synth Brass 2",
+    "Soprano Sax",
+    "Alto Sax",
+    "Tenor Sax",
+    "Baritone Sax",
+    "Oboe",
+    "English Horn",
+    "Bassoon",
+    "Clarinet",
+    "Piccolo",
+    "Flute",
+    "Recorder",
+    "Pan Flute",
+    "Blown Bottle",
+    "Shakuhachi",
+    "Whistle",
+    "Ocarina",
+    "Lead 1 (Square)",
+    "Lead 2 (Sawtooth)",
+    "Lead 3 (Calliope)",
+    "Lead 4 (Chiff)",
+    "Lead 5 (Charang)",
+    "Lead 6 (Voice)",
+    "Lead 7 (Fifths)",
+    "Lead 8 (Bass + Lead)",
+    "Pad 1 (New Age)",
+    "Pad 2 (Warm)",
+    "Pad 3 (Polysynth)",
+    "Pad 4 (Choir)",
+    "Pad 5 (Bowed)",
+    "Pad 6 (Metallic)",
+    "Pad 7 (Halo)",
+    "Pad 8 (Sweep)",
+    "FX 1 (Rain)",
+    "FX 2 (Soundtrack)",
+    "FX 3 (Crystal)",
+    "FX 4 (Atmosphere)",
+    "FX 5 (Brightness)",
+    "FX 6 (Goblins)",
+    "FX 7 (Echoes)",
+    "FX 8 (Sci-Fi)",
+    "Sitar",
+    "Banjo",
+    "Shamisen",
+    "Koto",
+    "Kalimba",
+    "Bag pipe",
+    "Fiddle",
+    "Shanai",
+    "Tinkle Bell",
+    "Agogo",
+    "Steel Drums",
+    "Woodblock",
+    "Taiko Drum",
+    "Melodic Tom",
+    "Synth Drum",
+    "Reverse Cymbal",
+    "Guitar Fret Noise",
+    "Breath Noise",
+    "Seashore",
+    "Bird Tweet",
+    "Telephone Ring",
+    "Helicopter",
+    "Applause",
+    "Gunshot"
+  ],
+  "extended_instruments": {
+    "128": "Drum Kit",
+    "129": "Erhu",
+    "130": "Guzheng",
+    "131": "Pipa",
+    "132": "Dizi",
+    "133": "Xiao",
+    "134": "Yangqin",
+    "135": "Violin 2",
+    "136": "New Age Synth Counter/Arp",
+    "137": "Zhonghu / Cello East",
+    "138": "Guqin",
+    "139": "Suona"
+  },
+  "extended_to_gm_playback": {
+    "128": {
+      "gm_program": 0,
+      "is_drum": true
+    },
+    "129": {
+      "gm_program": 110,
+      "is_drum": false
+    },
+    "130": {
+      "gm_program": 107,
+      "is_drum": false
+    },
+    "131": {
+      "gm_program": 106,
+      "is_drum": false
+    },
+    "132": {
+      "gm_program": 75,
+      "is_drum": false
+    },
+    "133": {
+      "gm_program": 77,
+      "is_drum": false
+    },
+    "134": {
+      "gm_program": 15,
+      "is_drum": false
+    },
+    "135": {
+      "gm_program": 48,
+      "is_drum": false
+    },
+    "136": {
+      "gm_program": 88,
+      "is_drum": false
+    },
+    "137": {
+      "gm_program": 42,
+      "is_drum": false
+    },
+    "138": {
+      "gm_program": 107,
+      "is_drum": false
+    },
+    "139": {
+      "gm_program": 111,
+      "is_drum": false
+    }
+  },
+  "image_ensemble_preset": [
+    {
+      "label": "Violin, Erhu",
+      "inst_id": 129,
+      "role": "MELODY_LEAD",
+      "gm_program": 110,
+      "is_drum": false
+    },
+    {
+      "label": "Piano, Piano",
+      "inst_id": 0,
+      "role": "ACCOMPANIMENT",
+      "gm_program": 0,
+      "is_drum": false
+    },
+    {
+      "label": "Flute, Flute",
+      "inst_id": 73,
+      "role": "MELODY_LEAD",
+      "gm_program": 73,
+      "is_drum": false
+    },
+    {
+      "label": "Classical Guitar, Classical Guitar",
+      "inst_id": 24,
+      "role": "ACCOMPANIMENT",
+      "gm_program": 24,
+      "is_drum": false
+    },
+    {
+      "label": "Guzheng, Guzheng",
+      "inst_id": 130,
+      "role": "ACCOMPANIMENT",
+      "gm_program": 107,
+      "is_drum": false
+    },
+    {
+      "label": "Piano, Guzheng",
+      "inst_id": 46,
+      "role": "COUNTER_ARP",
+      "gm_program": 46,
+      "is_drum": false
+    },
+    {
+      "label": "Violin, Violin",
+      "inst_id": 40,
+      "role": "MELODY_LEAD",
+      "gm_program": 40,
+      "is_drum": false
+    },
+    {
+      "label": "Violin, Violin 2",
+      "inst_id": 135,
+      "role": "ENSEMBLE_INNER",
+      "gm_program": 48,
+      "is_drum": false
+    },
+    {
+      "label": "Viola, Viola",
+      "inst_id": 41,
+      "role": "ENSEMBLE_INNER",
+      "gm_program": 41,
+      "is_drum": false
+    },
+    {
+      "label": "Violoncello, Violoncello",
+      "inst_id": 42,
+      "role": "ENSEMBLE_INNER",
+      "gm_program": 42,
+      "is_drum": false
+    },
+    {
+      "label": "Bass Guitar, Bass Guitar",
+      "inst_id": 33,
+      "role": "BASS",
+      "gm_program": 33,
+      "is_drum": false
+    },
+    {
+      "label": "New Age Synthesizer, AI Counter/Arp",
+      "inst_id": 136,
+      "role": "COUNTER_ARP",
+      "gm_program": 88,
+      "is_drum": false
+    },
+    {
+      "label": "Drum Kit, AI Drums",
+      "inst_id": 128,
+      "role": "DRUMS",
+      "gm_program": 0,
+      "is_drum": true
+    }
+  ],
+  "routing_policy": {
+    "midi_channels": 16,
+    "drum_channel_1_based": 10,
+    "drum_channel_status": "target_policy",
+    "channel_assignment": "explicit_per_slot; no default instrument channel asserted"
+  },
+  "instrument_name_alias_patterns": [
+    {
+      "pattern": "\\b(erhu|nhi ho|nhị hồ|huqin|gaohu)\\b",
+      "target_instrument_id": 129,
+      "flags": "IGNORECASE"
+    },
+    {
+      "pattern": "\\b(guzheng|zheng|dan tranh|đàn tranh)\\b",
+      "target_instrument_id": 130,
+      "flags": "IGNORECASE"
+    },
+    {
+      "pattern": "\\b(pipa|tỳ bà|ty ba)\\b",
+      "target_instrument_id": 131,
+      "flags": "IGNORECASE"
+    },
+    {
+      "pattern": "\\b(dizi|sao truc|sáo trúc|bamboo flute)\\b",
+      "target_instrument_id": 132,
+      "flags": "IGNORECASE"
+    },
+    {
+      "pattern": "\\b(xiao)\\b",
+      "target_instrument_id": 133,
+      "flags": "IGNORECASE"
+    },
+    {
+      "pattern": "\\b(yangqin|duong cam)\\b",
+      "target_instrument_id": 134,
+      "flags": "IGNORECASE"
+    },
+    {
+      "pattern": "\\b(violin\\s*2|vln\\s*2|violin2|second violin)\\b",
+      "target_instrument_id": 135,
+      "flags": "IGNORECASE"
+    },
+    {
+      "pattern": "\\b(counter/arp|counter arp|ai counter|new age|arpeggio|arp)\\b",
+      "target_instrument_id": 136,
+      "flags": "IGNORECASE"
+    },
+    {
+      "pattern": "\\b(zhonghu)\\b",
+      "target_instrument_id": 137,
+      "flags": "IGNORECASE"
+    },
+    {
+      "pattern": "\\b(guqin)\\b",
+      "target_instrument_id": 138,
+      "flags": "IGNORECASE"
+    },
+    {
+      "pattern": "\\b(suona|ken bau|kèn bầu)\\b",
+      "target_instrument_id": 139,
+      "flags": "IGNORECASE"
+    },
+    {
+      "pattern": "\\b(flute)\\b",
+      "target_instrument_id": 73,
+      "flags": "IGNORECASE"
+    },
+    {
+      "pattern": "\\b(violin)\\b",
+      "target_instrument_id": 40,
+      "flags": "IGNORECASE"
+    }
+  ]
+}
