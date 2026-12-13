@@ -77,7 +77,11 @@ def _stream_gigamidi_multitrack(raw_dir: Path, max_songs: int, min_tracks: int =
         return None
 
     print(f"[GigaMIDI] Streaming up to {max_songs} multi-track (>={min_tracks} tracks) MIDIs...")
-    ds = load_dataset("Metacreation/GigaMIDI", "all-instruments-with-drums", split="train", streaming=True)
+    try:
+        ds = load_dataset("Metacreation/GigaMIDI", "all-instruments-with-drums", split="train", streaming=True)
+    except Exception as exc:
+        print(f"[GigaMIDI] Skipping gated/unavailable dataset ({exc}).")
+        return None
     saved = len(existing)
     scanned = 0
     for sample in ds:
@@ -109,7 +113,8 @@ def main() -> None:
     parser.add_argument("--config", default="configs/default.yaml")
     parser.add_argument("--work-dir", default="/kaggle/working/midimaster_data")
     parser.add_argument("--custom-dir", default=None, help="Optional extra MIDI folder (e.g. Kaggle Input dataset)")
-    parser.add_argument("--max-gigamidi", type=int, default=4000, help="Max curated multi-track songs from GigaMIDI")
+    parser.add_argument("--max-gigamidi", type=int, default=4000, help="Max curated multi-track songs from GigaMIDI (requires HF_TOKEN)")
+    parser.add_argument("--max-midicaps", type=int, default=3000, help="Max ungated MidiCaps songs to include")
     parser.add_argument("--skip-commu", action="store_true")
     parser.add_argument("--fim-prob", type=float, default=0.55)
     parser.add_argument("--pitch-augment", type=int, default=3)
@@ -125,10 +130,15 @@ def main() -> None:
     hf_cache = work / "hf_cache"
     os.environ["HF_HOME"] = str(hf_cache)
 
+    base_sources = ["pop909", "chinese_folk"]
+    if args.max_midicaps > 0:
+        base_sources.append("midicaps")
+
     source_dirs: Dict[str, Path] = download_datasets(
         raw_dir=raw_dir,
         hf_cache=hf_cache,
-        sources=("pop909", "chinese_folk"),
+        sources=tuple(base_sources),
+        extract_midicaps_limit=args.max_midicaps if args.max_midicaps > 0 else None,
     )
 
     if not args.skip_commu:
